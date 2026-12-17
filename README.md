@@ -1,19 +1,21 @@
 # FX Steam Launcher 中文汉化补丁 (简体中文 & 繁體中文)
 
+> **English summary:** Chinese localization for [FX Steam Launcher](https://github.com/fxgl/steamac) (runs native ARM64 SteamOS on Apple Silicon Macs). Upstream ships native Simplified Chinese (zh-Hans) since v1.9, following macOS language preferences, but has no Traditional Chinese (zh-Hant). This project adds zh-Hant resources and explicit language selection for both variants, with one-line install/uninstall and automatic backup/restore. zh-Hant resources are aligned with upstream v1.11.1 (693/693 entries). The legacy standalone binary for upstream ≤1.8 also removes the Sentry Cocoa tracking dependency (7.9 MB → 4.1 MB). MIT licensed.
+
 <p align="center">
-  <img src="docs/settings-general.png" width="80%" alt="FX Steam Launcher 中文设置界面预览" />
+  <img src="docs/zh-Hant/settings-v1.11.1.png" width="75%" alt="FX Steam Launcher v1.11.1 繁體中文設定介面實機截圖" />
 </p>
 
 <p align="center">
-  <b>专为 Apple Silicon (M1/M2/M3/M4) Mac 打造的 FX Steam Launcher (SteamOS ARM64 虚拟机启动器) 原生中文汉化项目。</b><br>
-  完整支持 <b>简体中文 (zh-Hans)</b> 与 <b>繁體中文 (zh-Hant)</b> 原生双语。
+  <b>面向 Apple Silicon Mac 的 FX Steam Launcher (SteamOS ARM64 虚拟机启动器) 中文本地化项目。</b><br>
+  为上游 v1.9+（已对齐 <b>v1.11.1</b>，<b>693/693</b> 条全量覆盖）提供<b>繁體中文 (zh-Hant)</b> 原生资源包与简繁显式语言切换。
 </p>
 
 <p align="center">
   <a href="https://github.com/Usagi53Q/fx-steam-launcher-zh/releases"><img src="https://img.shields.io/github/v/release/Usagi53Q/fx-steam-launcher-zh?label=版本&color=brightgreen" alt="最新版本" /></a>
   <a href="#-一键安装"><img src="https://img.shields.io/badge/安装-一键脚本-brightgreen.svg" alt="一键安装" /></a>
-  <a href="#-语言支持"><img src="https://img.shields.io/badge/语言-简体中文%20%7C%20繁體中文-blue.svg" alt="语言支持" /></a>
-  <a href="#-支持环境"><img src="https://img.shields.io/badge/平台-macOS%20(Apple%20Silicon)-orange.svg" alt="macOS" /></a>
+  <a href="#-语言支持与版本状态"><img src="https://img.shields.io/badge/繁體对齐-v1.11.1%20(693%2F693)-blue.svg" alt="繁體对齐状态" /></a>
+  <a href="#-一键安装"><img src="https://img.shields.io/badge/平台-macOS%20(Apple%20Silicon)-orange.svg" alt="macOS" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-MIT-green.svg" alt="许可证" /></a>
   <a href="https://github.com/fxgl/steamac"><img src="https://img.shields.io/badge/上游原版-fxgl%2Fsteamac-lightgrey.svg" alt="上游仓库" /></a>
 </p>
@@ -22,16 +24,18 @@
 
 ## 📖 项目简介
 
-[FX Steam Launcher (steamac)](https://github.com/fxgl/steamac) 是一款优秀的 macOS 原生虚拟化启动器，允许在搭载 Apple Silicon 芯片的 Mac 上以超高图形性能直接运行原生 ARM64 SteamOS。
+[FX Steam Launcher (steamac)](https://github.com/fxgl/steamac) 是一款 macOS 原生虚拟化启动器，允许在 Apple Silicon Mac 上直接运行原生 ARM64 SteamOS。
 
-然而，原版启动器的 macOS 宿主机界面、顶部系统菜单及核心设置（Settings）全部为英文。本项目通过**源码级本地重构与汉化**，提供体验极佳的原生中文支持，并兼顾**简体中文与繁體中文（符合 macOS 繁体中文习惯用法）**。
+### 语言支持与版本状态
 
-### ✨ 核心特性
-
-- 🌐 **双语深度原生汉化**：完美支持**简体中文**与**繁體中文**，macOS 菜单栏、Settings 偏好设置六大标签页、新建磁盘向导、更新检测及交互覆盖层全部中文呈现。
-- ⚡ **无外部网络依赖 & 体积精简 50%**：剔除了原版依赖中体积高达 800 MB 的外部 `sentry-cocoa` 追踪库，可执行文件体积从 7.9 MB 缩减至 **4.1 MB**，零遥测，保护隐私，运行响应更快。
-- 🎮 **完整保留全部底层特性**：继续直接复用官方内置的底层高性能动态库（`libkrun.dylib`、`libMoltenVK.dylib` 等），完美支持 **DualSense 原生直通**、**MetalFX 硬件超分辨率**与 **Apple 原生 Metal 性能监控 HUD**。
-- 🛡️ **安全无损 & 一键还原**：安装时自动备份官方原版核心为 `steamac-vm.orig`，随时可通过单行命令秒级恢复官方原版英文界面。
+- **上游 v1.9+（当前最新 v1.11.1）**：上游自 v1.9 起已原生内置**简体中文 (`zh-Hans`)**（跟随 macOS 系统语言），但仍**未提供繁體中文 (`zh-Hant`)**，且无法独立于系统语言手动指定界面语言。本项目提供：
+  - **繁體中文 (`zh-Hant`) 原生资源包**：已与上游 **v1.11.1** 全量对齐（`Localizable.strings` **693/693** 条、`InfoPlist.strings` **2/2** 条，覆盖设置全标签页、串流、游戏统计、着色器缓存与首次设置向导），遵循台湾/港澳 macOS 惯用术语（設定、預設、資料夾、磁碟、滑鼠、全螢幕、解析度等）。
+  - **简繁显式语言选择**：无论 macOS 系统首选语言是什么，均可通过一键脚本为应用显式指定 `zh-Hans` 或 `zh-Hant`。
+  - **绝不误覆盖新版二进制**：脚本检测到 v1.9+ 原生多语言架构时，不会触发历史版的二进制替换流程。
+- **历史版本兼容（上游 ≤1.8）**：早期版本界面为纯英文，本仓保留了面向 ≤1.8 的独立预编译二进制补丁（移除了 Sentry Cocoa 追踪依赖，可执行文件体积由 **7.9 MB** 缩减至 **4.1 MB**）。该历史二进制不会用于 v1.9+ 及以上版本。
+- **安全可逆与无损还原**：
+  - 选择简体中文 (`--zh-hans`) 时，仅写入应用语言偏好，**不修改 App 包内任何文件**，100% 保留官方签名与 Apple 公证。
+  - 选择繁體中文 (`--zh-hant`) 时，脚本会先将官方原版二进制、签名与公证票据备份至应用包外部目录，部署 `zh-Hant.lproj` 后保留原版权限（Hypervisor、音频输入等）进行本地重签名；运行 `uninstall.sh` 可 100% 无损恢复官方公证原态。
 
 ---
 
@@ -47,25 +51,19 @@
 curl -fsSL https://raw.githubusercontent.com/Usagi53Q/fx-steam-launcher-zh/main/install.sh | bash
 ```
 
----
-
 ### 方式 2：单行静默指定版本安装
 
-如果你希望一行命令直接指定安装目标语言，无需按键盘选择：
-
-#### 安装简体中文版本 (Simplified Chinese)：
+#### 显式启用简体中文 (Simplified Chinese)：
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Usagi53Q/fx-steam-launcher-zh/main/install.sh | bash -s -- --zh-hans
 ```
 
-#### 安裝繁體中文版本 (Traditional Chinese)：
+#### 安裝繁體中文資源包 (Traditional Chinese)：
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Usagi53Q/fx-steam-launcher-zh/main/install.sh | bash -s -- --zh-hant
 ```
 
-> 💡 **使用提示**：安装完成后，打开 `/Applications/FX Steam Launcher.app`，在启动器运行时按下快捷键 **`⌘ ,`（Command + 逗号）** 即可打开全中文设置面板。
-
----
+> 💡 **使用提示**：安装完成后，打开 `/Applications/FX Steam Launcher.app`，在启动器运行时按下快捷键 **`⌘ ,`（Command + 逗号）** 即可打开设置面板。
 
 ### 方式 3：克隆仓库到本地安装
 
@@ -78,7 +76,7 @@ cd fx-steam-launcher-zh
 ./install.sh
 
 # 或直接参数指定：
-./install.sh --zh-hans   # 安装简体中文
+./install.sh --zh-hans   # 显式启用简体中文
 ./install.sh --zh-hant   # 安裝繁體中文
 ```
 
@@ -86,7 +84,7 @@ cd fx-steam-launcher-zh
 
 ## 🔄 一键卸载与恢复官方原版
 
-如果想随时换回官方纯英文版本，只需在终端中执行：
+如需随时恢复为跟随系统语言的官方原版状态（并无损还原官方公证签名与票据），只需在终端中执行：
 
 ```bash
 # 远程命令一键还原：
@@ -96,75 +94,56 @@ curl -fsSL https://raw.githubusercontent.com/Usagi53Q/fx-steam-launcher-zh/main/
 ./uninstall.sh
 ```
 
-或者手动恢复备份：
-```bash
-cp -p "/Applications/FX Steam Launcher.app/Contents/MacOS/steamac-vm.orig" "/Applications/FX Steam Launcher.app/Contents/MacOS/steamac-vm"
-```
-
 ---
 
-## 📸 实机界面截图预览
+## 📸 实机界面截图预览（已于上游 v1.11.1 实机验证）
 
 <details open>
-<summary><b>点击展开查看简体中文与繁體中文设置界面截图</b></summary>
+<summary><b>点击展开查看 v1.11.1 实机验证截图（繁體設定頁、遊戲統計頁與簡繁切換對照）</b></summary>
 <br>
 
-### 简体中文界面 (Simplified Chinese)
+### v1.11.1 繁體中文實機介面與簡繁切換對照
 
-| 通用设置 (General) | 显示设置 (Display) |
+| v1.11.1 一般設定（繁體中文） | v1.11.1 遊戲與統計設定（繁體中文） |
+| :---: | :---: |
+| <img src="docs/zh-Hant/settings-v1.11.1.png" width="400" /> | <img src="docs/zh-Hant/settings-games-v1.11.1.png" width="400" /> |
+
+| v1.11.1 显式语言切换实机对照（左：简体中文 `zh-Hans` / 右：繁體中文 `zh-Hant`） |
+| :---: |
+| <img src="docs/zh-Hant/lang-switch-v1.11.1.png" width="800" /> |
+
+<br>
+
+### 历史版本分标签页截图参考
+
+| 通用设置 (zh-Hans) | 显示设置 (zh-Hans) |
 | :---: | :---: |
 | <img src="docs/zh-Hans/settings-general.png" width="400" /> | <img src="docs/zh-Hans/settings-display.png" width="400" /> |
 
-| 鼠标设置 (Mouse) | 控制器设置 (Controller) |
-| :---: | :---: |
-| <img src="docs/zh-Hans/settings-mouse.png" width="400" /> | <img src="docs/zh-Hans/settings-controller.png" width="400" /> |
-
-| 音频设置 (Sound) | 高级设置 (Advanced) |
-| :---: | :---: |
-| <img src="docs/zh-Hans/settings-sound.png" width="400" /> | <img src="docs/zh-Hans/settings-advanced.png" width="400" /> |
-
-<br>
-
-### 繁體中文介面 (Traditional Chinese)
-
-| 一般設定 (General) | 顯示設定 (Display) |
+| 一般設定 (zh-Hant) | 顯示設定 (zh-Hant) |
 | :---: | :---: |
 | <img src="docs/zh-Hant/settings-general.png" width="400" /> | <img src="docs/zh-Hant/settings-display.png" width="400" /> |
-
-| 滑鼠設定 (Mouse) | 控制器設定 (Controller) |
-| :---: | :---: |
-| <img src="docs/zh-Hant/settings-mouse.png" width="400" /> | <img src="docs/zh-Hant/settings-controller.png" width="400" /> |
-
-| 音訊設定 (Sound) | 進階設定 (Advanced) |
-| :---: | :---: |
-| <img src="docs/zh-Hant/settings-sound.png" width="400" /> | <img src="docs/zh-Hant/settings-advanced.png" width="400" /> |
-
-| 新增 SteamOS 磁碟精靈 | 首次執行設定導覽 |
-| :---: | :---: |
-| <img src="docs/zh-Hant/settings-create-disk.png" width="400" /> | <img src="docs/zh-Hant/settings-first-run.png" width="400" /> |
 
 </details>
 
 ---
 
-### 🛠️ 项目目录结构
+## 🛠️ 项目目录结构
 
 ```text
 fx-steam-launcher-zh/
-├── install.sh                  # 智能一键安装脚本（自动适配 1.9+ 原生多语言与历史版本）
-├── uninstall.sh                # 一键还原脚本（安全恢复官方原版状态）
-├── resources/                  # macOS 原生本地化语言资源包 (适用于 1.9+)
-│   ├── zh-Hans.lproj/          # 简体中文官方原生语言包
-│   └── zh-Hant.lproj/          # 繁體中文原生本地化語言包
-├── bin/                        # 预编译好的签名二进制核心 (适用于历史版本)
-│   ├── zh-Hans/steamac-vm      # 简体中文版独立核心 (4.1 MB)
-│   └── zh-Hant/steamac-vm      # 繁體中文版獨立核心 (4.1 MB)
-├── docs/                       # 实机高清渲染截图
+├── install.sh                  # 智能一键安装脚本（v1.9+ 原生资源/语言切换；≤1.8 历史版兼容）
+├── uninstall.sh                # 一键卸载还原脚本（恢复系统语言并无损还原官方签名与票据）
+├── resources/                  # macOS 原生本地化语言资源包（对齐上游 v1.11.1）
+│   ├── zh-Hans.lproj/          # 简体中文官方原生语言包参考（693 条）
+│   └── zh-Hant.lproj/          # 繁體中文原生本地化語言包（693/693 全量對齊）
+├── bin/                        # 历史版本预编译二进制核心（仅用于上游 ≤1.8，移除 Sentry Cocoa 依赖，4.1 MB）
+│   ├── zh-Hans/steamac-vm      # 简体中文历史版独立核心
+│   └── zh-Hant/steamac-vm      # 繁體中文歷史版獨立核心
+├── docs/                       # 实机渲染截图
 │   ├── zh-Hans/                # 简体中文截图资源
-│   └── zh-Hant/                # 繁體中文截圖資源
-├── src/                        # 汉化修改后的完整 Swift 源码（完全开源透明）
-│   ├── zh-Hans/                # 简体中文全套 Swift 源码
-│   └── zh-Hant/                # 繁體中文全套 Swift 原始碼
+│   └── zh-Hant/                # 繁體中文截圖資源（含 v1.11.1 實機驗證截圖）
+├── src/                        # 历史版本（≤1.8）Swift 本地化源码参考
 ├── entitlements.plist          # macOS Hypervisor 与硬件驱动安全权限声明
 ├── LICENSE                     # MIT 开源许可证
 └── README.md                   # 项目使用说明文档
@@ -174,18 +153,18 @@ fx-steam-launcher-zh/
 
 ## ❓ 常见问题 (FAQ)
 
-### Q1: 官方更新 1.9 版本后为什么启动器依然显示英文？
-**A:** 
-1. 官方 1.9 开始内置了简体中文，但其语言切换遵循 macOS 系统语言。若你的 Mac 系统首选语言设置为英文、日文等，官方启动器仍会默认显示全英文。运行本项目的 `install.sh` 脚本可将启动器首选语言锁定为中文。
-2. 官方 1.9 目前**尚未提供繁體中文 (zh-Hant)**，若系统首选语言为繁体中文亦会回退为英文。本项目补齐了完整的繁體中文原生本地化資源包。
+### Q1: 官方 1.9+ 已经内置简体中文，为什么还需要这个项目？
+**A:**
+1. 官方 v1.9+ 虽然内置了简体中文，但完全跟随 macOS 系统首选语言。若你的 Mac 系统语言是英文、日文等，官方启动器会显示英文；运行 `./install.sh --zh-hans` 可在不修改 App 文件的前提下将启动器显式锁定为简体中文。
+2. 官方截至 v1.11.1 **仍未提供繁體中文 (`zh-Hant`)**，系统语言为繁體中文时也会回退为英文。本项目提供了与 v1.11.1 全量对齐（693/693）的繁體中文原生本地化资源包。
 
-### Q2: 汉化安全吗？是否会影响虚拟机内的游戏存档或系统稳定性？
-**A:** 绝无影响。
-1. 本补丁仅针对 macOS 宿主机端的启动器界面进行本地化，客机系统内部（SteamOS 分区、Proton 容器、游戏文件与 Steam 官方云存档）完全独立运行于虚拟磁盘镜像中，丝毫不会受到影响。
-2. 在 1.9+ 版本中，通过原生语言包架构运行，保留了 100% 官方数字签名与 Apple 公证，绝无报毒或 Gatekeeper 损坏提示。
+### Q2: 汉化安全吗？会影响签名或游戏存档吗？
+**A:** 不会影响任何 SteamOS 虚拟磁盘、游戏文件或 Steam 云存档。关于应用签名：
+1. **简体中文 (`--zh-hans`)**：仅设置应用 `AppleLanguages` 偏好，完全不改动 App 包内文件，100% 保留官方 Developer ID 签名与 Apple 公证。
+2. **繁體中文 (`--zh-hant`)**：需要向 `Contents/Resources/` 注入 `zh-Hant.lproj`，因此脚本会先将官方原版二进制、签名和公证票据备份到 `~/Library/Application Support/fx-steam-launcher-zh/backup`，移除旧公证票据并保留原版全部权限（Hypervisor 等）完成本地重签名。随时运行 `uninstall.sh` 即可删除语言包并 100% 无损恢复官方公证原态。
 
 ### Q3: 繁体中文的术语翻译规范是怎样的？
-**A:** 本项目的繁体中文版本完全贴合 Apple macOS 系统标准的繁体中文本地化习惯，例如：“偏好設定”、“滑鼠”、“顯示”、“控制器”、“音訊”、“進階”、“結束”等，确保如同 macOS 原生系统应用般的细腻体验。
+**A:** 本项目的繁体中文版本遵循台湾/港澳 macOS 惯用术语（例如：設定、預設、資料夾、檔案、磁碟、滑鼠、全螢幕、解析度、著色器、快取、虛擬機器、進階、結束等），并严格保留全部格式占位符与专有名词。
 
 ---
 
