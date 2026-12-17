@@ -2,8 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>"Compiling shaders…" card in the upper left with its progress (compiled/total, %), while the KosmicKrisp driver compiles new shaders (first runs, new areas).</key>
+	<string>當 KosmicKrisp 驅動程式編譯新著色器（首次執行、進入新區域）時，在左上角顯示「正在編譯著色器…」卡片及其進度（已編譯/總數、%）。</string>
 	<key>"Still working" card over the picture after 2 s without GPU work from SteamOS (loading, shader compiles).</key>
 	<string>SteamOS 連續 2 秒沒有 GPU 活動時（加載或編譯着色器），在畫面上顯示“仍在工作”提示卡片。</string>
+	<key>%@ (Steam app %@) closed by itself after %lld min of play.</key>
+	<string>%1$@（Steam 應用程式 %2$@）在遊玩 %3$lld 分鐘後自行關閉。</string>
 	<key>%@ (default)</key>
 	<string>%@（預設）</string>
 	<key>%@ (not connected)</key>
@@ -12,18 +16,30 @@
 	<string>%@（未找到）</string>
 	<key>%@ / %@ MB · %@ MB/s</key>
 	<string>%@ / %@ MB · %@ MB/s</string>
-	<key>%@ GB free there; about 14 GB are needed (the disk is sparse) plus ~6 GB of download cache.</key>
-	<string>該位置有 %@ GB 可用空間；約需 14 GB（磁碟爲稀疏文件），另需約 6 GB 下載緩存空間。</string>
+	<key>%@ GB free there; about 27 GB are needed while the disk is created. The disk is sparse and grows as you install games.</key>
+	<string>該位置有 %@ GB 可用空間；建立磁碟期間約需 27 GB。磁碟為稀疏檔案，會隨安裝遊戲而增長。</string>
 	<key>%@ MB · %@ MB/s</key>
 	<string>%@ MB · %@ MB/s</string>
 	<key>%@ already exists (never overwritten; delete it or choose another path)</key>
 	<string>%@ 已存在（不會覆蓋；請刪除該文件或選擇其他路徑）</string>
+	<key>%@ closed</key>
+	<string>%@ 已關閉</string>
+	<key>%@ game memory</key>
+	<string>遊戲記憶體 %@</string>
 	<key>%@ is on a FAT32/MS-DOS volume, which cannot store files of 4 GiB or larger. The SteamOS disk and its 10 GiB rootfs exceed this limit: choose an APFS, Mac OS Extended, or exFAT volume</key>
-	<string>%@ 位於 FAT32/MS-DOS 宗捲上，無法存儲大小達到或超過 4 GiB 的文件。SteamOS 磁碟及其 10 GiB rootfs 均超出此限制：請選擇 APFS、Mac OS Extended 或 exFAT 宗卷</string>
+	<string>%@ 位於 FAT32/MS-DOS 宗卷上，無法存儲大小達到或超過 4 GiB 的文件。SteamOS 磁碟及其 10 GiB rootfs 均超出此限制：請選擇 APFS、Mac OS Extended 或 exFAT 宗卷</string>
 	<key>%@ is on a read-only volume: choose a writable location for the SteamOS disk</key>
-	<string>%@ 位於只讀宗捲上：請爲 SteamOS 磁碟選擇可寫入的位置</string>
+	<string>%@ 位於只讀宗卷上：請爲 SteamOS 磁碟選擇可寫入的位置</string>
+	<key>%@ may stutter or close. Quit other apps to free memory.</key>
+	<string>%@ 可能會卡頓或關閉。請結束其他應用程式以釋放記憶體。</string>
+	<key>%@ of %@</key>
+	<string>%@ / %@</string>
+	<key>%@ of %@ used by %llu shaders</key>
+	<string>已使用 %1$@ / %2$@，共 %3$llu 個著色器</string>
 	<key>%@ of memory in use</key>
 	<string>已使用 %@ 記憶體</string>
+	<key>%@ uses the unsupported filesystem %@. Choose an APFS, Mac OS Extended, or exFAT volume for the SteamOS disk; APFS is recommended.</key>
+	<string>%1$@ 使用不支援的檔案系統 %2$@。請選擇 APFS、Mac OS 擴充格式或 exFAT 宗卷來存放 SteamOS 磁碟；建議使用 APFS。</string>
 	<key>%@ × %@ (%@) — larger than this screen</key>
 	<string>%@ × %@（%@）— 超出當前螢幕尺寸</string>
 	<key>%@ — mouse captured, Ctrl+Option releases</key>
@@ -32,38 +48,92 @@
 	<string>%@%% · %@ GB 數據 · %@ MB/s</string>
 	<key>%@%% · %@ of %@ GB · %@ MB/s</key>
 	<string>%@%% · %@ / %@ GB · %@ MB/s</string>
+	<key>%@: %@; SteamOS gets no wmtr channel.</key>
+	<string>%1$@：%2$@；SteamOS 將不會取得 wmtr 通道。</string>
+	<key>%@: home is not an ext4 filesystem</key>
+	<string>%@：home 不是 ext4 檔案系統</string>
 	<key>%@: not a SteamOS disk with home as its last partition</key>
 	<string>%@：不是以 home 爲最後一個分區的 SteamOS 磁碟</string>
+	<key>%@: reconstructed SteamOS file is unavailable. Check that the drive is connected and no other program is moving or deleting its files, then try again</key>
+	<string>%@：重建的 SteamOS 檔案無法使用。請檢查磁碟機是否已連接，並確認沒有其他程式正在移動或刪除其檔案，然後再試一次</string>
+	<key>%@: the partition table read back differs from what was written. Check the drive with Disk Utility First Aid or choose another drive</key>
+	<string>%@：讀回的分割區表與寫入的內容不一致。請使用「磁碟工具程式」的「修理工具」檢查磁碟機，或選擇其他磁碟機</string>
+	<key>%lld FPS (1%% low %lld)</key>
+	<string>%lld FPS（1%% low %lld）</string>
 	<key>%lld GB</key>
 	<string>%lld GB</string>
 	<key>%lld Hz</key>
 	<string>%lld Hz</string>
 	<key>%lld MiB VM RAM + %lld MiB GPU budget + %lld MiB reserved for macOS on this %lld GB Mac. Too little GPU memory remains: lower VM memory or graphics settings to avoid swapping, out-of-memory errors or the VM being killed.</key>
 	<string>此 Mac 配備 %4$lld GB 記憶體：虛擬機記憶體 %1$lld MiB + GPU 預算 %2$lld MiB + macOS 預留記憶體 %3$lld MiB。剩餘 GPU 記憶體不足：請減少虛擬機記憶體或降低圖形設定，以免發生記憶體交換、記憶體不足錯誤或虛擬機被終止。</string>
-	<key>A few errors: guest GPU context lost, shader pipeline compile failures (with an excerpt of the failing Metal shader source), libkrun panics, failed disk creation or first-start setup, VM stopped unexpectedly or killed (with the Mac's memory use), SteamOS not responding.</key>
-	<string>部分錯誤：客戶機 GPU 上下文丟失、着色器管線編譯失敗（附出錯的 Metal 着色器源代碼片段）、libkrun 嚴重錯誤、磁碟創建或首次啓動設定失敗、虛擬機意外停止或被終止（附 Mac 記憶體使用情況）、SteamOS 無響應。</string>
+	<key>%lld/%lld · %lld%%</key>
+	<string>%lld/%lld · %lld%%</string>
+	<key>A Mac folder SteamOS reads and writes in place (virtio-fs, no copy), mounted at the path below on every boot. Games stored there load at the Mac disk's speed. Security: virtio-fs does not confine SteamOS to this folder; with a share set, root in SteamOS can potentially read anything your Mac user can. Share only with a SteamOS you trust.</key>
+	<string>SteamOS 可直接讀寫的 Mac 資料夾（virtio-fs，無需複製），每次開機時掛載至下方路徑。存放於此的遊戲將以 Mac 磁碟的速度載入。安全性提示：virtio-fs 不會將 SteamOS 限制在此資料夾內；設定共享後，SteamOS 中的 root 可能讀取你的 Mac 使用者可讀取的任何內容。請僅與你信任的 SteamOS 共享。</string>
+	<key>A disk-creation file or folder is no longer available. Reconnect the drive and check that the destination and download cache have not been moved or deleted, then try again.</key>
+	<string>建立磁碟所需的檔案或資料夾已無法使用。請重新連接磁碟機，確認目標資料夾與下載快取未被移動或刪除，然後再試一次。</string>
+	<key>A few errors: guest GPU context lost, shader pipeline compile failures (with failing Metal shader source: up to two scrubbed attachments of 256 KiB per process), libkrun panics, failed disk creation or first-start setup, VM stopped unexpectedly or killed (with the Mac's memory use), SteamOS not responding.</key>
+	<string>少數錯誤：客體 GPU 內容遺失、著色器管線編譯失敗（附失敗的 Metal 著色器原始碼：每個程序最多兩個已去識別化附件，每個不超過 256 KiB）、libkrun panic、磁碟建立或首次啟動設定失敗、虛擬機器意外停止或被終止（含 Mac 記憶體用量）、SteamOS 沒有回應。</string>
 	<key>A few more words, please (at least 10 characters).</key>
 	<string>請再多寫幾句（至少 10 個字符）。</string>
 	<key>A file with this name exists; it is never overwritten. Choose another name.</key>
 	<string>同名文件已存在，且不會被覆蓋。請選擇其他名稱。</string>
+	<key>A new subdirectory of /home/steamos/ (letters, digits, / _ . -). Saved when you press Return or leave the field.</key>
+	<string>/home/steamos/ 下的新子目錄（英文字母、數字、/ _ . -）。按下 Return 鍵或離開該欄位時儲存。</string>
+	<key>A random install ID (not linked to you or to crash reports) to count Macs.</key>
+	<string>一個隨機的安裝 ID（與你本人及當機報告均無關聯），僅用於統計 Mac 數量。</string>
 	<key>A random install ID (not linked to you) to count affected Macs.</key>
 	<string>隨機生成的安裝 ID（不關聯你的身份），用於統計受影響的 Mac 數量。</string>
+	<key>A shader belongs to the game that used it last.</key>
+	<string>著色器歸屬於最後使用它的遊戲。</string>
+	<key>About %lld min left</key>
+	<string>大約還剩 %lld 分鐘</string>
+	<key>Additional controllers</key>
+	<string>更多控制器</string>
 	<key>Advanced</key>
 	<string>進階</string>
+	<key>Allocated size went from %@ to %@ (about %@ less). APFS clones and snapshots may retain this space on the Mac.</key>
+	<string>已分配大小從 %@ 降至 %@（約減少 %@）。APFS 複製與快照可能仍在 Mac 上保留此空間。</string>
+	<key>Allow DXMT</key>
+	<string>允許 DXMT</string>
+	<key>Allow DXMT (D3D11 on the Mac's Metal)</key>
+	<string>允許 DXMT（透過 Mac 的 Metal 執行 D3D11）</string>
+	<key>Allow DXMT applies on the next VM start.</key>
+	<string>「允許 DXMT」將於下次啟動虛擬機器時生效。</string>
+	<key>Allow DXMT?</key>
+	<string>允許 DXMT？</string>
+	<key>Allow DXMT…</key>
+	<string>允許 DXMT…</string>
+	<key>Allow GPTK (D3D11 and D3D12)</key>
+	<string>允許 GPTK（D3D11 與 D3D12）</string>
+	<key>Allow Local Network access when macOS asks. Streaming stops while SteamOS is suspended or asleep and can be started again after it resumes.</key>
+	<string>在 macOS 提示時允許區域網路存取。SteamOS 暫停或睡眠時串流會停止，喚醒恢復後可重新開始串流。</string>
 	<key>Always included: app, macOS and library versions, Mac model, GPU, disk sizes and the launcher settings (never passwords or Keychain items).</key>
 	<string>始終包含：應用、macOS 和庫版本、Mac 機型、GPU、磁碟大小和啓動器設定（絕不含密碼或鑰匙串內容）。</string>
+	<key>App %@</key>
+	<string>應用程式 %@</string>
+	<key>App %lld</key>
+	<string>應用程式 %lld</string>
 	<key>App ID %@</key>
 	<string>App ID %@</string>
 	<key>Appears in SteamOS as</key>
 	<string>在 SteamOS 中顯示爲</string>
+	<key>Apple's Metal HUD can crash the VM with either MoltenVK or KosmicKrisp, even when the overlay is hidden. To measure guest display timing without the HUD, use Settings &gt; General &gt; Log frame-pacing statistics.</key>
+	<string>無論使用 MoltenVK 或 KosmicKrisp，即使疊加層已隱藏，Apple 的 Metal HUD 仍可能導致虛擬機器當機。若要在不使用 HUD 的情況下量測客體顯示時序，請使用「設定 &gt; 一般 &gt; 記錄影格節奏統計」。</string>
 	<key>Apple's MetalFX upscaler sharpens the guest picture when the window has more pixels than the guest (2× on Retina screens, scaled or fullscreen windows) instead of plain scaling.</key>
 	<string>視窗的像素數量多於客戶機時（如 Retina 螢幕上的 2 倍像素、縮放或全螢幕視窗），使用 Apple 的 MetalFX 超採樣技術銳化客戶機畫面，而非簡單縮放。</string>
 	<key>Apple's frame-rate overlay in the top-right corner of the window: FPS, frame interval, GPU time, memory (Ctrl+Cmd+P, View menu).</key>
 	<string>在視窗右上角顯示 Apple 的幀率疊加層：FPS、幀間隔、GPU 時間和記憶體（Ctrl+Cmd+P，“顯示”菜單）。</string>
+	<key>Apply</key>
+	<string>套用</string>
 	<key>Asking SteamOS for its logs (up to %lld s)…</key>
 	<string>正在獲取 SteamOS 日誌（最多等待 %lld 秒）…</string>
+	<key>Asks %@ for the newest version, at most every 6 hours; only the app version is sent. Updates download and install in the app.</key>
+	<string>最多每 6 小時向 %@ 查詢一次最新版本；僅傳送應用程式版本號。更新會在應用程式內下載並安裝。</string>
 	<key>Asks GitHub (api.github.com) for the newest release, at most every 6 hours; only the app version is sent.</key>
 	<string>最多每 6 小時向 GitHub（api.github.com）查詢一次最新版本；僅發送應用版本號。</string>
+	<key>Attach the SteamOS image as the first disk to run the shrink boot.</key>
+	<string>請將 SteamOS 映像檔作為第一個磁碟連接，以執行磁碟縮小開機流程。</string>
 	<key>Auto</key>
 	<string>自動</string>
 	<key>Auto (from the screen)</key>
@@ -80,12 +150,24 @@
 	<string>自動：此 Mac 記憶體的一半（4 至 16 GB）。Mac 的 GPU 與系統共用記憶體，其餘記憶體留給 macOS 和遊戲圖形。</string>
 	<key>Automatic: one per performance core of this Mac (2 to 8).</key>
 	<string>自動：此 Mac 的每個效能核心分配一個（2 至 8 個）。</string>
+	<key>Back</key>
+	<string>返回</string>
 	<key>Booting Linux kernel…</key>
 	<string>正在啓動 Linux 內核…</string>
 	<key>Buffer</key>
 	<string>緩衝區</string>
-	<key>Button glyphs and layout in Steam. Automatic: the same kind as the controller that drives it (DualSense, DualShock 4, else Xbox 360). Buttons, sticks, triggers and rumble (no touchpad, gyro or lightbar unless a DualSense is passed through).</key>
-	<string>Steam 中的按鍵圖標和佈局。自動：與控制它的控制器類型一致（DualSense、DualShock 4，其他類型爲 Xbox 360）。支持按鍵、搖桿、扳機和振動（除非直通 DualSense，否則不支持觸摸板、陀螺儀或光條）。</string>
+	<key>Bundled: %@</key>
+	<string>內建：%@</string>
+	<key>Button glyphs and layout in Steam. Automatic: the same kind as the controller that drives it (DualSense, DualShock 4, else Xbox 360); a Steam Controller goes to SteamOS as itself. Steam Controller: only a Steam Controller (Bluetooth or its Puck) is passed through as itself, with trackpads, gyro and back buttons; other controllers appear as Xbox 360. Buttons, sticks, triggers and rumble (no touchpad, gyro or lightbar unless a DualSense is passed through). Automatic also passes generic HID joysticks and gamepads unsupported by macOS through as themselves, on a free HID-capable player. They yield to GameController controllers; multi-axis devices are not matched. Turn off Virtual controller to disable this; configure their layout and calibration in SteamOS.</key>
+	<string>Steam 中的按鍵圖示與配置。自動：與驅動它的控制器類型相同（DualSense、DualShock 4，其餘為 Xbox 360）；Steam Controller 會以自身裝置直通至 SteamOS。Steam Controller：僅將 Steam Controller（藍牙或 Puck 接收器）以自身裝置直通，支援觸控板、陀螺儀與背鍵；其他控制器則顯示為 Xbox 360。支援按鍵、搖桿、扳機與震動（除非直通 DualSense，否則不支援觸控板、陀螺儀或光條）。自動模式也會將 macOS 不支援的通用 HID 搖桿與遊戲手把以自身裝置直通給空閒且支援 HID 的玩家槽位；它們會禮讓給 GameController 控制器，且不配對多軸裝置。關閉「虛擬控制器」可停用此功能；請在 SteamOS 中設定其配置與校準。</string>
+	<key>By game</key>
+	<string>依遊戲</string>
+	<key>By graphics path</key>
+	<string>依圖形路徑</string>
+	<key>Cache</key>
+	<string>快取</string>
+	<key>Can't download SteamOS information from Valve's servers. The response was empty, incomplete, or invalid. Check your internet connection, sign in to the network if required, or try without a VPN, proxy, or network filter, then try again. Technical details are in the launcher log.</key>
+	<string>無法從 Valve 伺服器下載 SteamOS 資訊：回應為空、不完整或無效。請檢查網路連線，必要時登入網路認證頁面，或暫時關閉 VPN、代理伺服器或網路過濾器後再試一次。技術詳情請參閱啟動器日誌。</string>
 	<key>Can't reach Valve's servers securely. A VPN, proxy, or network filter may be interfering; try without it or on another network. Technical details are in the launcher log.</key>
 	<string>無法安全連接到 Valve 的服務器。VPN、代理或網絡過濾器可能造成幹擾；請嘗試停用它們或更換網絡。技術詳情見啓動器日誌。</string>
 	<key>Can't reach Valve's servers. Check your internet connection. A VPN, proxy, or network filter may be interfering; try without it or on another network. Technical details are in the launcher log.</key>
@@ -96,8 +178,14 @@
 	<string>無法連接到更新服務器（GitHub）。請檢查互聯網連接。VPN、代理或網絡過濾器可能造成幹擾；請嘗試停用它們或更換網絡。技術詳情見啓動器日誌。</string>
 	<key>Cancel</key>
 	<string>取消</string>
+	<key>Cannot create the VM's network socket %@: no space left on the Mac's startup disk. Free some space on the startup disk, then start FX Steam Launcher again.</key>
+	<string>無法建立虛擬機器的網路 Socket %@：Mac 啟動磁碟已無剩餘空間。請釋放啟動磁碟空間，再重新啟動 FX Steam Launcher。</string>
 	<key>Cannot create the report folder: %@</key>
 	<string>無法創建報告文件夾：%@</string>
+	<key>Cannot open or lock the SteamOS disk %@: permission denied. In Finder &gt; Get Info, check that you have Read &amp; Write access to the file and its volume. In System Settings &gt; Privacy &amp; Security, allow FX Steam Launcher access to removable volumes (or Full Disk Access if needed), then try again. You can also move the disk to a writable local folder and select it again in Settings.</key>
+	<string>無法開啟或鎖定 SteamOS 磁碟 %@：權限不足。請在 Finder &gt;「取得資訊」中確認你對該檔案及其所在宗卷具有讀取與寫入權限。請在「系統設定」&gt;「隱私權與安全性」中允許 FX Steam Launcher 取用可卸除宗卷（必要時授予完全磁碟取用權），然後再試一次。你也可以將磁碟移至可寫入的本機資料夾，再於設定中重新選擇。</string>
+	<key>Cannot read the SteamOS disk %@: its drive returned an input/output error. Check that the drive is connected (reconnect it if needed) and run First Aid on its volume in Disk Utility, then try again. Do not delete the disk image.</key>
+	<string>無法讀取 SteamOS 磁碟 %@：其所在磁碟機回傳了輸入/輸出錯誤。請檢查磁碟機是否已連接（必要時重新連接），並在「磁碟工具程式」中對其宗卷執行「修理工具」，然後再試一次。請勿刪除磁碟映像檔。</string>
 	<key>Capture / Release Mouse Now (Ctrl+Cmd+G)</key>
 	<string>立即捕獲或釋放滑鼠（Ctrl+Cmd+G）</string>
 	<key>Capture Mouse in This Game</key>
@@ -114,10 +202,36 @@
 	<string>正在檢查 Steam 更新</string>
 	<key>Checking for updates…</key>
 	<string>正在檢查更新…</string>
+	<key>Choose D3DMetal.framework</key>
+	<string>選擇 D3DMetal.framework</string>
+	<key>Choose Folder…</key>
+	<string>選擇資料夾…</string>
+	<key>Choose Framework…</key>
+	<string>選擇架構…</string>
+	<key>Choose Library…</key>
+	<string>選擇函式庫…</string>
 	<key>Choose a SteamOS disk image</key>
 	<string>選擇 SteamOS 磁碟映像</string>
+	<key>Choose a SteamOS disk image you already have. It is used in place, never copied.</key>
+	<string>選擇你已有的 SteamOS 磁碟映像檔。檔案會直接原地使用，不會被複製。</string>
+	<key>Choose a complete D3DMetal.framework from Apple’s Game Porting Toolkit.</key>
+	<string>請從 Apple 的 Game Porting Toolkit 選擇完整的 D3DMetal.framework。</string>
+	<key>Choose a folder to share with SteamOS</key>
+	<string>選擇要與 SteamOS 共享的資料夾</string>
+	<key>Choose a raw SteamOS GPT disk with the SteamOS partitions (including esp, rootfs-A and home), not a recovery archive or Steam's macOS installer. Use Create SteamOS Disk to download and create the correct disk.</key>
+	<string>請選擇包含 SteamOS 分割區（含 esp、rootfs-A 與 home）的原始 GPT 磁碟，而非復原封存檔或 macOS 版 Steam 安裝程式。請使用「建立 SteamOS 磁碟」下載並建立正確的磁碟。</string>
+	<key>Choose a wmtr executor library</key>
+	<string>選擇 wmtr 執行器函式庫</string>
 	<key>Choose…</key>
 	<string>選擇…</string>
+	<key>Clear</key>
+	<string>清除</string>
+	<key>Clear Shader Cache…</key>
+	<string>清除著色器快取…</string>
+	<key>Clear the shader cache?</key>
+	<string>清除著色器快取？</string>
+	<key>Clear the shaders of %@?</key>
+	<string>清除「%@」的著色器？</string>
 	<key>Click or press a key or controller button to wake it</key>
 	<string>點按、按任意鍵或控制器按鍵以喚醒</string>
 	<key>Click to resume</key>
@@ -130,6 +244,10 @@
 	<string>正在收集系統信息…</string>
 	<key>Command</key>
 	<string>命令</string>
+	<key>Compile shaders without stopping the game</key>
+	<string>編譯著色器時不暫停遊戲</string>
+	<key>Compiling shaders…</key>
+	<string>正在編譯著色器…</string>
 	<key>Connected controllers — live input test</key>
 	<string>已連接的控制器 — 實時輸入測試</string>
 	<key>Continue</key>
@@ -140,22 +258,24 @@
 	<string>控制它的控制器</string>
 	<key>Copy</key>
 	<string>拷貝</string>
+	<key>Could not reclaim disk space</key>
+	<string>無法回收磁碟空間</string>
 	<key>Couldn't check for updates</key>
 	<string>無法檢查更新</string>
+	<key>Couldn't install the update</key>
+	<string>無法安裝更新</string>
 	<key>Crash reports and rare errors go to the FX Steam Launcher developers (Sentry). No personal data.</key>
 	<string>當機報告和偶發錯誤會發送給 FX Steam Launcher 開發者（Sentry）。不含個人數據。</string>
 	<key>Crash reports are off. Sending this report does not turn them on: only this report is sent.</key>
 	<string>當機報告已關閉。發送此報告不會將其打開：僅發送這一份報告。</string>
 	<key>Crash reports of the launcher and the VM process: crash reason, stack traces, loaded libraries.</key>
 	<string>啓動器和虛擬機進程的當機報告：當機原因、堆棧跟蹤、已加載的庫。</string>
-	<key>Create</key>
-	<string>創建</string>
 	<key>Create New Disk…</key>
 	<string>新增磁碟…</string>
 	<key>Create SteamOS Disk</key>
 	<string>創建 SteamOS 磁碟</string>
-	<key>Create a new one: the official SteamOS image is downloaded from Valve and verified (about 4.5 GB; the disk uses ~10 GB on your Mac at first). Or choose an existing image, which is used in place and never copied.</key>
-	<string>創建新磁碟：從 Valve 下載並驗證官方 SteamOS 映像（約 4.5 GB；磁碟起初在 Mac 上佔用約 10 GB）。也可選擇已有映像，直接在原位置使用，不會拷貝。</string>
+	<key>Creates SteamLibrary in the shared folder on the next start and adds it to Steam once per path, so you can remove it later in Steam. Proton requires symbolic link support: APFS is recommended; exFAT is unsupported. Shares without symbolic link support are not registered automatically.</key>
+	<string>下次啟動時會在共享資料夾中建立 SteamLibrary 並將其加入 Steam（每個路徑僅自動加入一次，方便你日後在 Steam 中移除）。Proton 需要符號連結支援：建議使用 APFS；不支援 exFAT。不支援符號連結的共享資料夾不會自動登錄。</string>
 	<key>Ctrl+Option  (Ctrl+Cmd+G toggles)</key>
 	<string>Ctrl+Option  （Ctrl+Cmd+G 切換）</string>
 	<key>Custom</key>
@@ -172,6 +292,10 @@
 	<string>剪切</string>
 	<key>DPI: %lld</key>
 	<string>DPI：%lld</string>
+	<key>DXMT is not in effect while Allow DXMT is off.</key>
+	<string>關閉「允許 DXMT」時，DXMT 不會生效。</string>
+	<key>Default</key>
+	<string>預設</string>
 	<key>Default (Auto)</key>
 	<string>預設（自動）</string>
 	<key>Default (Off)</key>
@@ -188,62 +312,96 @@
 	<string>描述出現的問題，並附上你選擇的日誌發送給開發者（即使關閉當機報告也可使用）。</string>
 	<key>Describe what went wrong. Your description, your email and the items checked below go to the FX Steam Launcher developers (sentry.fxgam.es).</key>
 	<string>描述出現的問題。你的描述、電子郵件地址和下方勾選的內容將發送給 FX Steam Launcher 開發者（sentry.fxgam.es）。</string>
+	<key>Desktop Mode follows the Mac's keyboard layouts (Fn/Globe, Control-Space) until you change the layouts in SteamOS. The first sync replaces existing layouts; later user edits win.</key>
+	<string>桌面模式會跟隨 Mac 的鍵盤配置（Fn/地球鍵、Control-空白鍵），直到你在 SteamOS 中手動更改配置。首次同步會取代現有配置；之後則以使用者的修改為優先。</string>
+	<key>Did it close by itself? Report it with the logs of this session.</key>
+	<string>遊戲是否自行關閉了？請附上本次工作階段的日誌進行回報。</string>
 	<key>Disk image</key>
 	<string>磁碟映像</string>
+	<key>Disk space reclaimed</key>
+	<string>已回收磁碟空間</string>
 	<key>Display</key>
 	<string>顯示</string>
+	<key>Does not start</key>
+	<string>無法啟動</string>
+	<key>Don't Share</key>
+	<string>不共享</string>
 	<key>Done</key>
 	<string>完成</string>
 	<key>Download</key>
 	<string>下載</string>
 	<key>Downloaded data is kept; creating the disk again continues from there.</key>
 	<string>已下載的數據會保留；再次創建磁碟時會從上次停止的位置繼續。</string>
+	<key>Downloading</key>
+	<string>下載中</string>
+	<key>Downloading FX Steam Launcher %@…</key>
+	<string>正在下載 FX Steam Launcher %@…</string>
 	<key>Downloading Steam update</key>
 	<string>正在下載 Steam 更新</string>
 	<key>Downloading SteamOS…</key>
 	<string>正在下載 SteamOS…</string>
 	<key>Downloading the SteamOS bundle…</key>
 	<string>正在下載 SteamOS 軟體包…</string>
-	<key>Downloads the official SteamOS image from Valve (signed bundle, ~4.5 GB of data), checks Valve's signature and the image checksum, and writes a new disk. The first start then finishes the setup inside the VM.</key>
-	<string>從 Valve 下載官方 SteamOS 映像（已簽名的軟體包，約 4.5 GB 數據），驗證 Valve 的簽名和映像校驗和，並寫入新磁碟。首次啓動時會在虛擬機內完成設定。</string>
+	<key>Downloads the official image from Valve (about 4.5 GB) and checks its signature.</key>
+	<string>從 Valve 下載官方映像檔（約 4.5 GB）並驗證其簽章。</string>
 	<key>DualSense</key>
 	<string>DualSense</string>
 	<key>DualShock 4</key>
 	<string>DualShock 4</string>
+	<key>Each game session: the game's Steam app ID and name, how long it ran and was played, whether its window appeared, frame rate, memory use, Proton version, resolution, graphics path and sanitized graphics launch settings.</key>
+	<string>每次遊戲工作階段：遊戲的 Steam 應用程式 ID 與名稱、執行與遊玩時長、視窗是否出現、影格率、記憶體用量、Proton 版本、解析度、圖形路徑以及經去識別化處理的圖形啟動設定。</string>
 	<key>Edit</key>
 	<string>編輯</string>
 	<key>Email</key>
 	<string>電子郵件</string>
 	<key>Empty answer.</key>
 	<string>響應爲空。</string>
+	<key>Enable Apple's Metal HUD?</key>
+	<string>啟用 Apple 的 Metal HUD？</string>
+	<key>Enable Moonlight streaming</key>
+	<string>啟用 Moonlight 串流</string>
 	<key>Enable SSH</key>
 	<string>啟用 SSH</string>
+	<key>Enabling requires a VM restart. Turning it off hides the overlay now; restart to unload Apple's HUD library.</key>
+	<string>啟用後需要重新啟動虛擬機器。關閉會立即隱藏疊加層；重新啟動後才會卸載 Apple 的 HUD 函式庫。</string>
+	<key>End stream</key>
+	<string>結束串流</string>
 	<key>Enter a valid email address.</key>
 	<string>請輸入有效的電子郵件地址。</string>
+	<key>Enter the four-digit PIN shown by Moonlight on %@.</key>
+	<string>輸入 %@ 上的 Moonlight 所顯示的四位數 PIN。</string>
 	<key>Every 5 s: guest flush and on-screen frame intervals, latency, dropped frames.</key>
 	<string>每 5 秒記錄：客戶機刷新和螢幕顯示的幀間隔、延遲、丟幀。</string>
+	<key>Executor library</key>
+	<string>執行器函式庫</string>
+	<key>Experimental</key>
+	<string>實驗性</string>
 	<key>Extracting Steam update</key>
 	<string>正在解壓 Steam 更新</string>
 	<key>FX Steam Launcher %@ is available — you have %@</key>
 	<string>FX Steam Launcher %@ 已發佈 — 當前版本爲 %@</string>
+	<key>FX Steam Launcher %@ is ready to install</key>
+	<string>FX Steam Launcher %@ 已可安裝</string>
 	<key>FX Steam Launcher %@ is the newest version available.</key>
 	<string>FX Steam Launcher %@ 已是最新版本。</string>
 	<key>FX Steam Launcher &gt; Check for Updates… checks at any time.</key>
 	<string>隨時可通過“FX Steam Launcher &gt; 檢查更新…”檢查更新。</string>
 	<key>FX Steam Launcher cannot start</key>
 	<string>FX Steam Launcher 無法啓動</string>
-	<key>FX Steam Launcher needs a SteamOS disk image (steamos.img, ~87 GB sparse).
-
-</key>
-	<string>FX Steam Launcher 需要 SteamOS 磁碟映像（steamos.img，約 87 GB 稀疏文件）。
-
-</string>
+	<key>FX Steam Launcher cannot start SteamOS inside a macOS virtual machine. Nested virtualization is not supported. Run the launcher directly on your Mac, not inside a virtual machine.</key>
+	<string>FX Steam Launcher 無法在 macOS 虛擬機器內啟動 SteamOS：不支援巢狀虛擬化。請直接在 Mac 上執行啟動器，而非在虛擬機器內執行。</string>
 	<key>FX Steam Launcher stopped unexpectedly</key>
 	<string>FX Steam Launcher 意外停止</string>
 	<key>FX Steam Launcher: SteamOS user steamos (disk %@)</key>
 	<string>FX Steam Launcher：SteamOS 用戶 steamos（磁碟 %@）</string>
 	<key>Failed</key>
 	<string>失敗</string>
+	<key>Failed: %@</key>
+	<string>失敗：%@</string>
+	<key>Finishing</key>
+	<string>完成收尾</string>
+	<key>Finishing disk shrink…</key>
+	<string>正在完成磁碟縮小…</string>
 	<key>Finishing…</key>
 	<string>正在完成…</string>
 	<key>First connected</key>
@@ -266,22 +424,42 @@
 	<string>全高清，16:9</string>
 	<key>Full-window FX progress while SteamOS starts, restarts and shuts down. Off, or after a click: a small progress pill.</key>
 	<string>SteamOS 啓動、重啓和關機時，在整個視窗顯示 FX 進度界面。關閉此項或點按後，只顯示一個小進度指示條。</string>
+	<key>Further connected controllers are players 2 to 4 in SteamOS, each with a gamepad of its own, for local co-op. A player keeps their controller until it disconnects. Off: only one controller is used.</key>
+	<string>其餘已連接的控制器在 SteamOS 中將對應玩家 2 至 4，各自擁有獨立手把以供本機多人合作。玩家的控制器會保留至中斷連線為止。關閉：僅使用單一控制器。</string>
+	<key>GPTK will stay off. %@</key>
+	<string>GPTK 將維持關閉。%@</string>
 	<key>GPU budget: %lld MiB. macOS and driver reserve: %lld MiB.</key>
 	<string>GPU 預算：%lld MiB。macOS 和驅動程式程序預留記憶體：%lld MiB。</string>
+	<key>Game Statistics</key>
+	<string>遊戲統計</string>
 	<key>Game paused</key>
 	<string>遊戲已暫停</string>
+	<key>Game profiles</key>
+	<string>遊戲設定檔</string>
+	<key>Games</key>
+	<string>遊戲</string>
 	<key>Games appear here after you play them in SteamOS.</key>
 	<string>在 SteamOS 中玩過的遊戲會顯示在這裏。</string>
+	<key>Games compile their shaders again when they need them.</key>
+	<string>遊戲會在需要時重新編譯著色器。</string>
+	<key>Games currently have %@ GiB of capacity. Enter a smaller home size in GiB (at least 8). Shrink refuses when the data already on /home would not fit. This rewrites the disk image; keep a backup if the games matter.</key>
+	<string>遊戲目前共有 %@ GiB 容量。請輸入較小的 home 大小（單位 GiB，至少 8）。若 /home 中現有資料無法容納，縮小作業會被拒絕。此操作會重寫磁碟映像檔；若遊戲資料重要，請先備份。</string>
 	<key>Games currently have %@ GiB. Enter a larger home capacity in GiB (up to 4096). This never shrinks or deletes your disk. APFS / Mac OS Extended use space only as SteamOS writes; exFAT takes the full added size immediately and needs that much free space.</key>
 	<string>當前遊戲分區的容量爲 %@ GiB。請輸入更大的 home 分區容量，單位爲 GiB（最大 4096）。此操作不會縮小或刪除磁碟。APFS / Mac OS Extended 僅在 SteamOS 寫入數據時佔用空間；exFAT 會立即佔用全部新增空間，因此需要相應的可用空間。</string>
+	<key>Games use DXMT only when their profile selects it. Their D3D11 and D3D10 draw through DXMT directly with the Mac's Metal using native ARM64EC Proton when installed, or Proton 10.0 (x86-64) otherwise; games with Default graphics stay on Vulkan. DXMT has compatibility gaps, including no D3D11 stream output. Allowing DXMT takes effect on the next VM start. Security risk: while on, programs in SteamOS can run code on the Mac with your user's rights. The executor runs inside the VM process and trusts the guest; a fault can stop the VM.</key>
+	<string>遊戲僅在其設定檔選擇 DXMT 時才會啟用它。D3D11 與 D3D10 會透過 DXMT 直接以 Mac 的 Metal 繪製，若已安裝原生 ARM64EC Proton 則優先使用，否則使用 Proton 10.0（x86-64）；圖形設為「預設」的遊戲仍維持使用 Vulkan。DXMT 存在部分相容性限制（包含不支援 D3D11 串流輸出）。允許 DXMT 將於下次啟動虛擬機器時生效。安全性風險：開啟後，SteamOS 中的程式可使用你的使用者權限在 Mac 上執行程式碼。執行器於虛擬機器程序內運行並信任客體系統；發生錯誤可能導致虛擬機器停止。</string>
 	<key>General</key>
 	<string>一般</string>
 	<key>Generate Password</key>
 	<string>生成密碼</string>
+	<key>Get Recommendation</key>
+	<string>取得建議</string>
 	<key>GitHub's request limit for this network is reached; try again later.</key>
 	<string>此網絡已達到 GitHub 的請求次數限制；請稍後重試。</string>
 	<key>Grab Pointer (Ctrl+Cmd+G; Ctrl+Option releases)</key>
 	<string>捕獲指針（Ctrl+Cmd+G；Ctrl+Option 釋放）</string>
+	<key>Graphics</key>
+	<string>圖形</string>
 	<key>Grow Disk</key>
 	<string>擴展磁碟</string>
 	<key>Grow Disk…</key>
@@ -296,34 +474,84 @@
 	<string>客戶機顯示跟隨視窗大小</string>
 	<key>Guest pixels = window points (twice per side with Retina resolution); at least 800 × 500.</key>
 	<string>客戶機像素數 = 視窗點數（啟用 Retina 解析度時，每邊翻倍）；至少爲 800 × 500。</string>
+	<key>Hardware virtualization is unavailable on this system. FX Steam Launcher needs the macOS Hypervisor framework to start SteamOS. Run the launcher directly on a supported Mac.</key>
+	<string>此系統無法使用硬體虛擬化。FX Steam Launcher 需要 macOS Hypervisor 架構才能啟動 SteamOS。請直接在受支援的 Mac 上執行啟動器。</string>
 	<key>Help</key>
 	<string>說明</string>
 	<key>Hide</key>
 	<string>隱藏</string>
+	<key>Home capacity is now %lld GiB.</key>
+	<string>home 容量現為 %lld GiB。</string>
+	<key>Home is not clean or no longer fits the shrink target. The partition table and image size were not changed on this attempt.</key>
+	<string>home 檔案系統需要檢查，或已超出縮小目標。本次嘗試未變更分割區表或映像檔大小。</string>
 	<key>Home partition (games, sparse)</key>
 	<string>home 分區（遊戲，稀疏文件）</string>
+	<key>How your games run in SteamOS goes to the public game statistics, so every Mac player can see which games start and how fast they run on which Mac.</key>
+	<string>你在 SteamOS 中的遊戲執行情況將納入公開遊戲統計，讓每位 Mac 玩家都能了解哪些遊戲能啟動、以及在不同 Mac 上的執行速度。</string>
 	<key>I accept Valve's SteamOS license and the Steam Subscriber Agreement</key>
 	<string>我接受 Valve 的 SteamOS 許可和 Steam 訂戶協議</string>
 	<key>Include SteamOS logs (system journal, Steam/Proton logs)</key>
 	<string>包含 SteamOS 日誌（系統日誌、Steam/Proton 日誌）</string>
 	<key>Include a screenshot of the VM window</key>
 	<string>包含虛擬機視窗截圖</string>
+	<key>Include background pre-compilation</key>
+	<string>包含背景預先編譯</string>
 	<key>Include concealed (password manager) items</key>
 	<string>包含隱藏（密碼管理器）內容</string>
 	<key>Include launcher logs</key>
 	<string>包含啓動器日誌</string>
+	<key>Install</key>
+	<string>安裝</string>
+	<key>Install Rosetta to use GPTK.</key>
+	<string>請安裝 Rosetta 以使用 GPTK。</string>
+	<key>Install SteamOS</key>
+	<string>安裝 SteamOS</string>
+	<key>Install Update</key>
+	<string>安裝更新</string>
+	<key>Install and Relaunch</key>
+	<string>安裝並重新啟動</string>
+	<key>Install and Relaunch shuts SteamOS down cleanly (as Shut Down SteamOS does), installs the update and opens FX Steam Launcher again. Install on Quit installs it when you quit FX Steam Launcher or SteamOS restarts.</key>
+	<string>「安裝並重新啟動」會正常關閉 SteamOS（與「關閉 SteamOS」相同），安裝更新後重新開啟 FX Steam Launcher。「結束時安裝」則會在你結束 FX Steam Launcher 或 SteamOS 重新啟動時進行安裝。</string>
+	<key>Install on Quit</key>
+	<string>結束時安裝</string>
+	<key>Installation</key>
+	<string>安裝</string>
+	<key>Installing FX Steam Launcher %@…</key>
+	<string>正在安裝 FX Steam Launcher %@…</string>
 	<key>Installing Steam update</key>
 	<string>正在安裝 Steam 更新</string>
 	<key>Invalid report server address: %@</key>
 	<string>報告服務器地址無效：%@</string>
+	<key>It compiles them again when it needs them.</key>
+	<string>遊戲會在需要時重新編譯這些著色器。</string>
 	<key>It was saved in %@. Try again later, or send that folder to the developers by email.</key>
 	<string>已儲存在 %@。請稍後重試，或通過電子郵件將該文件夾發送給開發者。</string>
+	<key>Keep the launcher open. Quit, restart and updates are unavailable until the disk is ready.</key>
+	<string>請保持啟動器開啟。在磁碟就緒前，無法結束、重新啟動或更新。</string>
 	<key>Keychain: %@</key>
 	<string>鑰匙串：%@</string>
+	<key>KosmicKrisp: compiled Metal pipelines</key>
+	<string>KosmicKrisp：已編譯的 Metal 管線</string>
+	<key>KosmicKrisp: translated shaders (MSL)</key>
+	<string>KosmicKrisp：已轉換的著色器（MSL）</string>
 	<key>LAN Remote Play</key>
 	<string>區域網路 Remote Play</string>
+	<key>Last session: %@</key>
+	<string>上次工作階段：%@</string>
+	<key>Last session: no window appeared</key>
+	<string>上次工作階段：未出現視窗</string>
+	<key>Later</key>
+	<string>稍後</string>
+	<key>Launch options</key>
+	<string>啟動選項</string>
+	<key>Less than a minute left</key>
+	<string>剩餘不到一分鐘</string>
 	<key>Let Steam Link discover this VM on the same subnet. Opens UDP 27031–27036 and TCP 27036–27037 on the Mac. Allow Local Network access; quit Mac Steam if it uses these ports.</key>
 	<string>允許 Steam Link 在同一子網發現此虛擬機。在 Mac 上開放 UDP 27031–27036 和 TCP 27036–27037 端口。請允許本地網絡訪問；若 Mac 版 Steam 佔用了這些端口，請先結束。</string>
+	<key>License</key>
+	<string>授權條款</string>
+	<key>Listening as %@</key>
+	<string>正在以 %@ 的名稱監聽</string>
 	<key>Little to upscale while Retina resolution is on.</key>
 	<string>開啟 Retina 解析度後，畫面幾乎無需再放大。</string>
 	<key>Loading Steam UI</key>
@@ -338,20 +566,14 @@
 	<string>日誌：%@</string>
 	<key>Login</key>
 	<string>登錄</string>
-	<key>Looked in:
-%@
-
-</key>
-	<string>已在以下位置查找：
-%@
-
-</string>
 	<key>Looking up SteamOS %@…</key>
 	<string>正在查找 SteamOS %@…</string>
 	<key>Low (10 ms)</key>
 	<string>低（10 毫秒）</string>
 	<key>Lower = less latency; Safe avoids crackling under load.</key>
 	<string>越低則延遲越小；“穩定”可避免高負載下的爆音。</string>
+	<key>Mac Input Monitoring Settings…</key>
+	<string>Mac 輸入監控設定…</string>
 	<key>Memory</key>
 	<string>記憶體</string>
 	<key>Mention this ID if you contact the developers about this problem.</key>
@@ -370,8 +592,12 @@
 	<string>麥克風：客戶機使用 macOS 的預設輸入設備錄音；首次使用時 macOS 會請求權限。</string>
 	<key>Minimize</key>
 	<string>最小化</string>
+	<key>Moonlight streaming is available while SteamOS is running in a window. It is unavailable in headless mode or without a running VM.</key>
+	<string>Moonlight 串流僅在 SteamOS 以視窗模式執行時可用；無視窗模式或未執行虛擬機器時無法使用。</string>
 	<key>More than this Mac's %lld performance cores. The extra vCPUs run on efficiency cores, which slows the guest down and leaves fewer cores for the Mac's GPU work.</key>
 	<string>超過此 Mac 的 %lld 個效能核心。額外的 vCPU 會在能效核心上運行，拖慢客戶機，並減少可用於 Mac GPU 相關工作的核心。</string>
+	<key>Mount point in SteamOS</key>
+	<string>SteamOS 中的掛載點</string>
 	<key>Mounting SteamOS (slot %@)…</key>
 	<string>正在掛載 SteamOS（插槽 %@）…</string>
 	<key>Mouse</key>
@@ -382,12 +608,12 @@
 	<string>靜音</string>
 	<key>Network</key>
 	<string>網絡</string>
+	<key>Never: your name, user or computer name, IP address, Steam account, files or other text you type.</key>
+	<string>絕不傳送：你的姓名、使用者名稱或電腦名稱、IP 位址、Steam 帳號、檔案或你輸入的其他文字。</string>
 	<key>Never: your name, user or computer name, IP address, Steam account, game titles, files, or the SteamOS console.</key>
 	<string>絕不包含：你的姓名、用戶名或電腦名稱、IP 地址、Steam 賬戶、遊戲名稱、文件或 SteamOS 控制臺。</string>
 	<key>New</key>
 	<string>新</string>
-	<key>No SteamOS disk image</key>
-	<string>沒有 SteamOS 磁碟映像</string>
 	<key>No VM is running in this window.</key>
 	<string>此視窗中沒有正在執行的虛擬機。</string>
 	<key>No VM window is open.</key>
@@ -396,12 +622,24 @@
 	<string>未連接控制器。請在“系統設定 › 藍牙”中配對控制器，或通過 USB 連接。</string>
 	<key>No generated password for this disk (disks built with Docker use steamos).</key>
 	<string>此磁碟沒有生成的密碼（用 Docker 構建的磁碟使用 steamos）。</string>
+	<key>No paired clients</key>
+	<string>尚無已配對的用戶端</string>
 	<key>No release notes.</key>
 	<string>無更新說明。</string>
+	<key>None</key>
+	<string>無</string>
 	<key>Normal (20 ms)</key>
 	<string>普通（20 毫秒）</string>
+	<key>Not a usable SteamOS disk</key>
+	<string>不是可用的 SteamOS 磁碟</string>
+	<key>Not a valid mount point; not saved</key>
+	<string>掛載點無效；未儲存</string>
 	<key>Not available here: %@; MoltenVK is used.</key>
 	<string>此處不可用：%@；將使用 MoltenVK。</string>
+	<key>Not now</key>
+	<string>暫不</string>
+	<key>Not rated</key>
+	<string>未評分</string>
 	<key>Not supported on this Mac's GPU.</key>
 	<string>此 Mac 的 GPU 不支持。</string>
 	<key>OK</key>
@@ -420,14 +658,30 @@
 	<string>關閉：客戶機保持解析度，畫面縮放到視窗。</string>
 	<key>On top of the guest's own volume.</key>
 	<string>在客戶機自身音量的基礎上調整。</string>
+	<key>Open Moonlight on your device and select this Mac. Enter the four-digit PIN Moonlight shows in the pairing window on this Mac, then choose SteamOS.</key>
+	<string>在你的裝置上開啟 Moonlight 並選擇此 Mac。在 Mac 的配對視窗中輸入 Moonlight 顯示的四位數 PIN，然後選擇 SteamOS。</string>
 	<key>Open Releases Page</key>
 	<string>打開發佈頁面</string>
+	<key>Open Statistics Page</key>
+	<string>開啟統計頁面</string>
 	<key>Open in full screen</key>
 	<string>以全螢幕方式打開</string>
 	<key>Opening Steam</key>
 	<string>正在打開 Steam</string>
 	<key>Output device</key>
 	<string>輸出設備</string>
+	<key>PIN</key>
+	<string>PIN</string>
+	<key>Pair</key>
+	<string>配對</string>
+	<key>Pair Moonlight</key>
+	<string>配對 Moonlight</string>
+	<key>Pair a device</key>
+	<string>配對裝置</string>
+	<key>Paired %@</key>
+	<string>配對時間：%@</string>
+	<key>Paired clients</key>
+	<string>已配對用戶端</string>
 	<key>Pass a DualSense through</key>
 	<string>直通 DualSense</string>
 	<key>Password</key>
@@ -450,18 +704,54 @@
 	<string>每個遊戲的滑鼠設定和所選磁碟映像也會被清除。</string>
 	<key>Physical size source</key>
 	<string>物理尺寸來源</string>
+	<key>Play your Steam library on Valve's SteamOS, running in a lightweight virtual machine on your Mac. First, it needs a SteamOS disk.</key>
+	<string>在 Mac 上的輕量虛擬機器中執行 Valve 的 SteamOS，暢玩你的 Steam 遊戲庫。首先需要一個 SteamOS 磁碟。</string>
+	<key>Playable with issues</key>
+	<string>可遊玩但有問題</string>
+	<key>Player %lld</key>
+	<string>玩家 %lld</string>
 	<key>Powered off</key>
 	<string>已關機</string>
+	<key>Preparing</key>
+	<string>準備中</string>
+	<key>Preparing FX Steam Launcher %@…</key>
+	<string>正在準備 FX Steam Launcher %@…</string>
 	<key>Quit</key>
 	<string>結束</string>
 	<key>Quit FX Steam Launcher</key>
 	<string>結束 FX Steam Launcher</string>
+	<key>Quit FX Steam Launcher completely before replacing or moving it, then open the copy in Applications.</key>
+	<string>在取代或移動 FX Steam Launcher 之前，請先將其完全結束，然後開啟「應用程式」資料夾中的副本。</string>
 	<key>Quitting FX Steam Launcher shuts SteamOS down: it resumes and shuts down cleanly. The suspended state (and a running game's unsaved progress) is not kept.</key>
 	<string>結束 FX Steam Launcher 會關閉 SteamOS：它會先恢復運行，再正常關機。掛起狀態（以及正在執行的遊戲中未儲存的進度）不會保留。</string>
+	<key>Ratings are optional. Sessions and ratings are uploaded only for games with sharing enabled.</key>
+	<string>評分為選填項目。僅會上傳已開啟共享的遊戲工作階段與評分。</string>
 	<key>Raw GPT disk image (e.g. steamos.img). It stays where it is.</key>
 	<string>原始 GPT 磁碟映像（如 steamos.img）。會保留在原位置。</string>
 	<key>Reading the bundle manifest…</key>
 	<string>正在讀取軟體包清單…</string>
+	<key>Reclaim</key>
+	<string>回收</string>
+	<key>Reclaim Disk Space</key>
+	<string>回收磁碟空間</string>
+	<key>Reclaim Disk Space requires the disk image to be on an APFS volume. HFS+, exFAT and other filesystems cannot reclaim space this way.</key>
+	<string>「回收磁碟空間」要求磁碟映像檔位於 APFS 宗卷上。HFS+、exFAT 及其他檔案系統無法透過此方式回收空間。</string>
+	<key>Reclaim Disk Space…</key>
+	<string>回收磁碟空間…</string>
+	<key>Reclaiming disk space…</key>
+	<string>正在回收磁碟空間…</string>
+	<key>Recommendations aren't fetched automatically. Get Recommendation and Retry send the game's Steam App ID and this Mac's RAM, GPU core count, and performance core count to the statistics service, even with sharing off.</key>
+	<string>系統不會自動擷取建議。點擊「取得建議」或「重試」時，即使未開啟共享，啟動器也會將該遊戲的 Steam App ID 以及本機的記憶體大小、GPU 核心數與效能核心數傳送至統計服務。</string>
+	<key>Recommended</key>
+	<string>建議</string>
+	<key>Recommended: %@</key>
+	<string>建議：%@</string>
+	<key>Recommended: loading…</key>
+	<string>建議：正在載入…</string>
+	<key>Recommended: unavailable</key>
+	<string>建議：暫時無法使用</string>
+	<key>Recorded sessions kept on this Mac: %lld.</key>
+	<string>保留在此 Mac 上的工作階段：%lld。</string>
 	<key>Redo</key>
 	<string>重做</string>
 	<key>Refresh rate</key>
@@ -490,16 +780,28 @@
 	<string>報告會發送到開發者自己的 Sentry 服務器（sentry.fxgam.es）。可隨時在“設定 &gt; 一般”中關閉，或使用 --no-crash-reports / STEAMAC_SENTRY=0 爲單次運行關閉。</string>
 	<key>Report…</key>
 	<string>報告…</string>
+	<key>Requires Proton 11.0 (ARM64). GPTK uses a separate prefix. Back up local saves before switching.</key>
+	<string>需要 Proton 11.0 (ARM64)。GPTK 使用獨立的 Prefix 環境，切換前請先備份本機存檔。</string>
+	<key>Requires Rosetta and your own D3DMetal.framework from Apple. After restarting the VM, select SteamMac D3DMetal in the game’s Steam compatibility settings. Only enable this for a trusted VM: games send graphics commands to a process on your Mac.</key>
+	<string>需要 Rosetta 與你自行從 Apple 取得的 D3DMetal.framework。重新啟動虛擬機器後，在 Steam 的遊戲相容性設定中選擇 SteamMac D3DMetal。由於遊戲會向 Mac 上的程序傳送圖形指令，請僅為受信任的虛擬機器啟用此功能。</string>
 	<key>Reset</key>
 	<string>還原</string>
 	<key>Reset All Settings…</key>
 	<string>還原所有設定…</string>
 	<key>Reset all FX Steam Launcher settings to their defaults?</key>
 	<string>將所有 FX Steam Launcher 設定還原爲預設值？</string>
+	<key>Restart</key>
+	<string>重新啟動</string>
+	<key>Restart Steam</key>
+	<string>重新啟動 Steam</string>
+	<key>Restart Steam to apply the game profiles?</key>
+	<string>重新啟動 Steam 以套用遊戲設定檔？</string>
 	<key>Restart VM</key>
 	<string>重啓虛擬機</string>
 	<key>Restart VM to apply</key>
 	<string>重啓虛擬機以應用</string>
+	<key>Restart the VM with %@ for %@?</key>
+	<string>使用 %@ 重新啟動虛擬機器以執行 %@？</string>
 	<key>Restarting</key>
 	<string>正在重啓</string>
 	<key>Restarting Steam</key>
@@ -520,6 +822,12 @@
 	<string>重試</string>
 	<key>Reveal in Finder</key>
 	<string>在訪達中顯示</string>
+	<key>Revoke</key>
+	<string>撤銷存取權</string>
+	<key>Revoke this client's access?</key>
+	<string>撤銷此用戶端的存取權？</string>
+	<key>Runs well</key>
+	<string>執行流暢</string>
 	<key>SSH port</key>
 	<string>SSH 端口</string>
 	<key>Safe (60 ms)</key>
@@ -530,18 +838,44 @@
 	<string>發送</string>
 	<key>Send crash reports and diagnostics</key>
 	<string>發送當機報告和診斷信息</string>
+	<key>Send this game's sessions and rating</key>
+	<string>傳送此遊戲的工作階段與評分</string>
 	<key>Sending the report…</key>
 	<string>正在發送報告…</string>
 	<key>Session started</key>
 	<string>會話已啓動</string>
+	<key>Sessions already recorded on this Mac are included. You can rate games, turn sharing off for single games or altogether in Settings &gt; Games.</key>
+	<string>已在此 Mac 上記錄的工作階段也會一併傳送。你可以在「設定 &gt; 遊戲」中為遊戲評分，或針對單一遊戲／全部遊戲關閉共享。</string>
+	<key>Sessions waiting to be sent: %lld.</key>
+	<string>等待傳送的工作階段：%lld。</string>
+	<key>Sessions: %lld</key>
+	<string>工作階段：%lld</string>
+	<key>Set Up</key>
+	<string>設定</string>
+	<key>Set Up SteamOS</key>
+	<string>設定 SteamOS</string>
 	<key>Sets the guest's UI scale. Auto = the window's real size on this Mac's screen.</key>
 	<string>設定客戶機界面的縮放比例。自動 = 視窗在此 Mac 螢幕上的實際尺寸。</string>
 	<key>Setting up SteamOS (first start)…</key>
 	<string>正在設定 SteamOS（首次啓動）…</string>
 	<key>Settings…</key>
 	<string>設定…</string>
+	<key>Shader cache size</key>
+	<string>著色器快取大小</string>
+	<key>Shaders</key>
+	<string>著色器</string>
+	<key>Shaders every game and graphics path compiled, kept between starts so a game does not compile them again. When it is full, the ones used least recently go first.</key>
+	<string>保留各遊戲與圖形路徑所編譯的著色器，下次啟動時無須重新編譯。當快取已滿時，將優先移除最久未使用的項目。</string>
+	<key>Share</key>
+	<string>共享</string>
 	<key>Share clipboard with SteamOS</key>
 	<string>與 SteamOS 共享剪貼板</string>
+	<key>Share game statistics</key>
+	<string>共享遊戲統計</string>
+	<key>Share game statistics?</key>
+	<string>共享遊戲統計？</string>
+	<key>Shared folder</key>
+	<string>共享資料夾</string>
 	<key>Short fade; the volume comes back when you switch back.</key>
 	<string>音量會短暫淡出；切回視窗時恢復。</string>
 	<key>Show</key>
@@ -556,6 +890,20 @@
 	<string>顯示啓動和關機進度界面</string>
 	<key>Show indicator when the GPU goes idle</key>
 	<string>GPU 空閒時顯示提示</string>
+	<key>Show indicator while shaders compile</key>
+	<string>編譯著色器時顯示提示</string>
+	<key>Shrink Disk</key>
+	<string>縮小磁碟</string>
+	<key>Shrink Disk…</key>
+	<string>縮小磁碟…</string>
+	<key>Shrink SteamOS Disk</key>
+	<string>縮小 SteamOS 磁碟</string>
+	<key>Shrink and Restart</key>
+	<string>縮小並重新啟動</string>
+	<key>Shrink boot queued</key>
+	<string>縮小開機任務已排入佇列</string>
+	<key>Shrinking SteamOS home…</key>
+	<string>正在縮小 SteamOS 的 home…</string>
 	<key>Shut Down SteamOS</key>
 	<string>關閉 SteamOS</string>
 	<key>Shut down SteamOS</key>
@@ -578,8 +926,12 @@
 	<string>聲音</string>
 	<key>Sound was off when this VM started.</key>
 	<string>此虛擬機啓動時聲音處於關閉狀態。</string>
+	<key>Start SteamOS</key>
+	<string>啟動 SteamOS</string>
 	<key>Start SteamOS to finish growing the home partition and filesystem.</key>
 	<string>啓動 SteamOS 以完成 home 分區和文件系統的擴充容量。</string>
+	<key>Start SteamOS. It will shrink the filesystem in a one-shot boot and power off, then the launcher finishes the partition table. If anything interrupts it, the next start continues.</key>
+	<string>請啟動 SteamOS。系統將在一次性開機中縮小檔案系統並關機，接著由啟動器完成分割區表更新。若途中發生中斷，下次啟動會自動接續完成。</string>
 	<key>Starting Steam</key>
 	<string>正在啓動 Steam</string>
 	<key>Starting Steam client</key>
@@ -592,6 +944,12 @@
 	<string>正在啓動虛擬機…</string>
 	<key>Starting…</key>
 	<string>正在啓動…</string>
+	<key>Starts, but unplayable</key>
+	<string>可啟動但無法遊玩</string>
+	<key>Status</key>
+	<string>狀態</string>
+	<key>Steam Controller</key>
+	<string>Steam Controller</string>
 	<key>Steam Deck client</key>
 	<string>Steam Deck 客戶端</string>
 	<key>Steam Deck client (beta)</key>
@@ -604,6 +962,8 @@
 	<string>Steam 訂戶協議</string>
 	<key>Steam UI and desktop</key>
 	<string>Steam 界面和桌面</string>
+	<key>Steam and SteamOS</key>
+	<string>Steam 與 SteamOS</string>
 	<key>Steam client</key>
 	<string>Steam 客戶端</string>
 	<key>Steam is ready</key>
@@ -614,32 +974,52 @@
 	<string>Steam 更新已安裝</string>
 	<key>SteamOS End User License Agreement</key>
 	<string>SteamOS 最終用戶許可協議</string>
+	<key>SteamOS Is Ready</key>
+	<string>SteamOS 已就緒</string>
 	<key>SteamOS and the Steam client are Valve's software. Valve licenses them for personal use only and forbids redistributing them; Steam itself is governed by the Steam Subscriber Agreement.</key>
 	<string>SteamOS 和 Steam 客戶端是 Valve 的軟體。Valve 僅許可個人使用，禁止再分發；Steam 本身受 Steam 訂戶協議約束。</string>
 	<key>SteamOS branch</key>
 	<string>SteamOS 分支</string>
+	<key>SteamOS could not start</key>
+	<string>SteamOS 無法啟動</string>
+	<key>SteamOS could not trim free blocks. See the log for details.</key>
+	<string>SteamOS 無法修剪空閒區塊。詳細資訊請參閱日誌。</string>
 	<key>SteamOS disk could not be grown</key>
 	<string>無法擴展 SteamOS 磁碟</string>
+	<key>SteamOS disk could not be shrunk</key>
+	<string>無法縮小 SteamOS 磁碟</string>
 	<key>SteamOS disk enlarged</key>
 	<string>SteamOS 磁碟已擴展</string>
+	<key>SteamOS disk shrunk</key>
+	<string>SteamOS 磁碟已縮小</string>
 	<key>SteamOS gets a gamepad while a controller is connected.</key>
 	<string>連接控制器時，SteamOS 會獲得一個遊戲控制器。</string>
 	<key>SteamOS gets the Mac's time zone and 12/24-hour format at every start, until you change each in SteamOS or Steam.</key>
 	<string>每次啓動時，SteamOS 都會使用 Mac 的時區和 12/24 小時制，直到你在 SteamOS 或 Steam 中分別更改它們。</string>
 	<key>SteamOS is already running</key>
 	<string>SteamOS 已在運行</string>
+	<key>SteamOS is not ready yet; wait until Steam has started</key>
+	<string>SteamOS 尚未就緒；請等待 Steam 啟動完成</string>
 	<key>SteamOS is not responding…</key>
 	<string>SteamOS 無響應…</string>
 	<key>SteamOS is not running: only its console log of this session is included.</key>
 	<string>SteamOS 未運行：僅包含本次會話的控制臺日誌。</string>
+	<key>SteamOS is shutting down. FX Steam Launcher opens again once the update is installed.</key>
+	<string>SteamOS 正在關機。更新安裝完成後 FX Steam Launcher 將會重新開啟。</string>
 	<key>SteamOS is sleeping</key>
 	<string>SteamOS 正在睡眠</string>
 	<key>SteamOS is suspended</key>
 	<string>SteamOS 已掛起</string>
+	<key>SteamOS is trimming free blocks. Keep SteamOS running until this finishes.</key>
+	<string>SteamOS 正在修剪空閒區塊。完成前請保持 SteamOS 執行。</string>
+	<key>SteamOS keeps running; the download continues when this window is hidden.</key>
+	<string>SteamOS 會繼續執行；隱藏此視窗後下載仍會持續進行。</string>
+	<key>SteamOS must be stopped. A one-shot boot shrinks the filesystem when needed, then the image is truncated.</key>
+	<string>SteamOS 必須處於停止狀態。必要時將透過一次性開機先縮小檔案系統，再截斷映像檔。</string>
 	<key>SteamOS must be stopped. The partition and filesystem grow on its next boot.</key>
 	<string>SteamOS 必須處於停止狀態。分區和文件系統將在下次啓動時擴充容量。</string>
-	<key>SteamOS raw GPT disk, used in place (never copied). If Steam reports not enough space, Grow Disk… adds room for games without recreating it. Free space on the Mac does not automatically increase SteamOS's capacity.</key>
-	<string>SteamOS 原始 GPT 磁碟，直接在原位置使用（不會拷貝）。若 Steam 提示空間不足，可用“擴展磁碟…”增加遊戲空間，無需重新創建磁碟。Mac 上的可用空間不會自動增加 SteamOS 的容量。</string>
+	<key>SteamOS raw GPT disk, used in place (never copied). If Steam reports not enough space, Grow Disk… adds room for games without recreating it. Shrink Disk… lowers home capacity when used space fits (one-shot boot to shrink ext4, then GPT/truncate). After uninstalling games, Reclaim Disk Space… can reduce the image's allocated size only on APFS (capacity stays the same). Clones and snapshots may retain space on the Mac. Free space on the Mac does not automatically increase SteamOS's capacity.</key>
+	<string>SteamOS 原始 GPT 磁碟，直接原地使用（不會複製）。若 Steam 提示空間不足，「擴充磁碟…」可在不重建磁碟的情況下增加遊戲空間。當已用空間足夠容納時，「縮小磁碟…」可降低 home 容量（透過一次性開機縮小 ext4，再更新 GPT 並截斷映像檔）。解除安裝遊戲後，「回收磁碟空間…」可於 APFS 上減少映像檔的已分配大小（總容量維持不變）。複製與快照可能仍在 Mac 上佔用空間。Mac 上的可用空間不會自動增加 SteamOS 的容量。</string>
 	<key>SteamOS set up</key>
 	<string>SteamOS 設定完成</string>
 	<key>SteamOS shuts down cleanly and boots again with the new settings.</key>
@@ -648,8 +1028,14 @@
 	<string>SteamOS 已掛起</string>
 	<key>SteamOS suspended — FX Steam Launcher</key>
 	<string>SteamOS 已掛起 — FX Steam Launcher</string>
+	<key>SteamOS trimmed free blocks. Allocated size is still about %@; little or nothing changed this time. The image may already be compact.</key>
+	<string>SteamOS 已修剪空閒區塊。已分配大小仍約為 %@；本次幾乎沒有變化，映像檔可能已相當精簡。</string>
+	<key>SteamOS was not started because home still needs repair. The shrink journal was kept for recovery on the next launch.</key>
+	<string>SteamOS 未啟動，因為 home 仍需要修復。系統已保留縮小日誌，以便於下次啟動時進行復原。</string>
 	<key>SteamOS will shut down normally, the image will be enlarged while it is stopped, then restart.</key>
 	<string>SteamOS 會正常關機，在停止期間擴展映像，然後重新啓動。</string>
+	<key>SteamOS will shut down, run a one-shot boot to shrink the filesystem if needed, then truncate the image and restart.</key>
+	<string>SteamOS 將關機，必要時執行一次性開機以縮小檔案系統，接著截斷映像檔並重新啟動。</string>
 	<key>Stick deadzone</key>
 	<string>搖桿死區</string>
 	<key>Still working — loading or compiling shaders…</key>
@@ -658,8 +1044,14 @@
 	<string>停止</string>
 	<key>Stop creating the disk?</key>
 	<string>停止創建磁碟？</string>
-	<key>Stopped — Create continues where it left off</key>
-	<string>已停止 — 點按“創建”可從上次停止的位置繼續</string>
+	<key>Stopped</key>
+	<string>已停止</string>
+	<key>Stream SteamOS and its games directly from this Mac. Off by default; only enabled hosts listen on the network.</key>
+	<string>直接從此 Mac 串流 SteamOS 與其遊戲。預設為關閉；僅在啟用時才會於網路上監聽。</string>
+	<key>Streaming</key>
+	<string>串流</string>
+	<key>Streaming to %@ at %lld×%lld@%lld %@</key>
+	<string>正在串流至 %@：%lld×%lld@%lld %@</string>
 	<key>Suspend</key>
 	<string>掛起</string>
 	<key>Suspend (keep running in the background)</key>
@@ -684,24 +1076,38 @@
 	<string>正在截取虛擬機視窗畫面…</string>
 	<key>Text and images copied on the Mac can be pasted in SteamOS (Ctrl+V) and the other way round; up to 1 MB of text and 16 MB images. Desktop Mode included.</key>
 	<string>在 Mac 上拷貝的文本和圖像可粘貼到 SteamOS（Ctrl+V），反之亦然；文本最大 1 MB，圖像最大 16 MB。也支持桌面模式。</string>
+	<key>The FX Steam Launcher installation is incomplete: its SteamOS download tool (desync) is missing, unreadable or not executable. Download the latest DMG again and copy FX Steam Launcher to Applications, replacing the old copy. Check security software for a blocked or removed desync file, then try again.</key>
+	<string>FX Steam Launcher 安裝不完整：SteamOS 下載工具（desync）遺失、無法讀取或無法執行。請重新下載最新的 DMG，將 FX Steam Launcher 複製到「應用程式」並取代舊副本。請檢查安全性軟體是否封鎖或移除了 desync 檔案，然後再試一次。</string>
 	<key>The Steam Deck client beta (steamdeck_publicbeta). Standard sign-in with an on-screen QR code.</key>
 	<string>Steam Deck 客戶端測試版（steamdeck_publicbeta）。通過螢幕上的二維碼按常規方式登錄。</string>
 	<key>The SteamOS console, this boot's system journal, coredumps, dmesg, Steam client logs and Proton logs. Steam IDs, account names and email addresses are removed where recognisable.</key>
 	<string>SteamOS 控制臺、本次啓動的系統日誌、核心轉儲、dmesg、Steam 客戶端日誌和 Proton 日誌。可識別的 Steam ID、賬戶名稱和電子郵件地址會被移除。</string>
+	<key>The bundled libwmtr_host.dylib runs DXMT's Metal calls on the Mac. Choose another executor library only if you trust it.</key>
+	<string>內建的 libwmtr_host.dylib 負責在 Mac 上執行 DXMT 的 Metal 呼叫。請僅在信任其他執行器函式庫時再行選擇。</string>
+	<key>The card also counts shaders compiled ahead of time: Steam's shader pre-caching for installed games, and windows not on screen. Off: only shaders the screen is waiting for.</key>
+	<string>此卡片也會統計預先編譯的著色器：包括 Steam 為已安裝遊戲執行的著色器預先快取，以及未顯示在螢幕上的視窗。關閉後：僅統計螢幕目前正在等待的著色器。</string>
+	<key>The defaults suit most Macs. Everything except the location can be changed later in Settings.</key>
+	<string>預設值適用於大多數 Mac。除了存放位置之外，其餘項目皆可於稍後在設定中更改。</string>
+	<key>The device must pair again to connect. Its current stream will end.</key>
+	<string>此裝置必須重新配對才能連線，目前的串流將會結束。</string>
+	<key>The disk's first partition overlaps the sectors Shrink Disk needs for its recovery journal.</key>
+	<string>磁碟的第一個分割區與「縮小磁碟」用於儲存復原日誌的磁區重疊。</string>
+	<key>The drive disconnected or reported an I/O error. Check its connection and run Disk Utility First Aid, then try again; use another drive if the error continues.</key>
+	<string>磁碟機已中斷連線或回報 I/O 錯誤。請檢查連線並執行「磁碟工具程式」的「修理工具」，然後再試一次；若錯誤持續發生，請改用其他磁碟機。</string>
+	<key>The filesystem or its driver cannot create a file as large as the SteamOS disk. Choose an APFS, Mac OS Extended, or exFAT volume; APFS is recommended.</key>
+	<string>該檔案系統或其驅動程式無法建立如 SteamOS 磁碟般大小的檔案。請選擇 APFS、Mac OS 擴充格式或 exFAT 宗卷；建議使用 APFS。</string>
+	<key>The first start finishes the setup inside the virtual machine and signs you in to Steam. It takes a few minutes.</key>
+	<string>首次啟動會在虛擬機器內完成設定並登入 Steam，過程需要幾分鐘。</string>
 	<key>The guest gets the screen's full pixel density (2 × 2 pixels per point on Retina screens), with the UI scaled to the same size: sharp text, but games draw 4× the pixels. Recommended instead: leave this off and turn on MetalFX super resolution, which upscales the guest 2× to the Retina screen at a fraction of the cost.</key>
 	<string>客戶機使用螢幕的完整像素密度（Retina 螢幕上每個點對應 2 × 2 像素），界面縮放至相同尺寸：文字清晰，但遊戲需渲染 4 倍的像素。建議關閉此項並開啟 MetalFX 超解析度，以較低開銷將客戶機畫面放大 2 倍以適應 Retina 螢幕。</string>
-	<key>The image chosen in Settings is not readable:
-%@
-
-</key>
-	<string>在“設定”中選擇的映像無法讀取：
-%@
-
-</string>
 	<key>The installed libkrun has no %@ (rebuild host/libkrun and reinstall the launcher).</key>
 	<string>已安裝的 libkrun 缺少 %@（請重新構建 host/libkrun 並重新安裝啓動器）。</string>
 	<key>The launcher's last ~200 log lines (launcher, MoltenVK, libkrun and virglrenderer messages; home folder paths shortened to ~) and the boot stages.</key>
 	<string>啓動器最近約 200 行日誌（啓動器、MoltenVK、libkrun 和 virglrenderer 消息；個人文件夾路徑縮寫爲 ~）及啓動階段。</string>
+	<key>The location is read-only. Choose a writable folder, not the mounted FX Steam Launcher installer.</key>
+	<string>此位置為唯讀。請選擇可寫入的資料夾，切勿選擇已掛載的 FX Steam Launcher 安裝映像檔。</string>
+	<key>The new disk is used from the next start.</key>
+	<string>新磁碟將自下次啟動起開始使用。</string>
 	<key>The password could not be read from the Keychain.</key>
 	<string>無法從鑰匙串讀取密碼。</string>
 	<key>The public ARM64 Steam Deck client (steamdeck_stable). Standard sign-in with an on-screen QR code.</key>
@@ -718,20 +1124,46 @@
 	<string>服務器繁忙（HTTP 429）；請在 %@ 秒後重試。</string>
 	<key>The server is busy (HTTP 429); try again later.</key>
 	<string>服務器繁忙（HTTP 429）；請稍後重試。</string>
+	<key>The shader cache opens with SteamOS.</key>
+	<string>著色器快取會隨 SteamOS 一同開啟。</string>
+	<key>The shrink boot finished without fitting the filesystem to the chosen size. Check the log, free space inside SteamOS, or try again.</key>
+	<string>縮小開機流程已結束，但檔案系統無法縮減至所選大小。請查看日誌、釋放 SteamOS 內部空間，或再試一次。</string>
+	<key>The statistics service is not reachable. Sessions waiting to be sent: %lld.</key>
+	<string>無法連線至統計服務。等待傳送的工作階段：%lld。</string>
 	<key>The virtual machine ended without being asked to (%@).</key>
 	<string>虛擬機意外終止（%@）。</string>
+	<key>The volume ran out of space while creating SteamOS. Free some space or choose another volume, then try again.</key>
+	<string>建立 SteamOS 時宗卷空間不足。請釋放空間或選擇其他宗卷，然後再試一次。</string>
+	<key>There is no permission to write to the disk or download cache. Choose a writable folder or check Finder → Get Info → Sharing &amp; Permissions.</key>
+	<string>沒有寫入磁碟或下載快取的權限。請選擇可寫入的資料夾，或檢查「Finder」→「取得資訊」→「共享與權限」。</string>
+	<key>This Mac: model, chip, CPU and GPU cores, memory, macOS version; the VM's size, Vulkan driver and SteamOS build; the launcher version.</key>
+	<string>這部 Mac：機型、晶片、CPU 與 GPU 核心數、記憶體、macOS 版本；虛擬機器規格、Vulkan 驅動程式與 SteamOS 版本；啟動器版本。</string>
 	<key>This SteamOS build is signed with Valve's development key (steamos-dev-images) and can't be verified; choose stable or try again later.</key>
 	<string>此 SteamOS 構建使用 Valve 的開發密鑰（steamos-dev-images）簽名，無法驗證；請選擇 stable 或稍後重試。</string>
 	<key>This boot has no sound device.</key>
 	<string>本次啓動未配置聲音設備。</string>
+	<key>This build is missing the GPTK renderer.</key>
+	<string>此建置版本缺少 GPTK 算繪器。</string>
+	<key>This controller needs Input Monitoring to pass through as itself. Enable FX Steam Launcher in Mac System Settings › Privacy &amp; Security › Input Monitoring. If access is already enabled but the controller is still unavailable, restart the launcher.</key>
+	<string>此控制器需要「輸入監控」權限才能以自身裝置直通至 SteamOS。請在 Mac「系統設定 › 隱私權與安全性 › 輸入監控」中啟用 FX Steam Launcher。若已啟用權限但控制器仍無法使用，請重新啟動啟動器。</string>
+	<key>This development build does not send statistics.</key>
+	<string>此開發版本不會傳送統計資料。</string>
 	<key>This development build never checks at startup; FX Steam Launcher &gt; Check for Updates… does.</key>
 	<string>此開發版不會在啓動時檢查更新；可通過“FX Steam Launcher &gt; 檢查更新…”檢查。</string>
 	<key>This libkrun has no sound support (SND=1).</key>
 	<string>此 libkrun 不支持聲音（SND=1）。</string>
 	<key>This session's launcher, libkrun, virglrenderer and MoltenVK messages and perf/stall lines (last ~2 MB; home folder paths shortened to ~, your user and computer names removed).</key>
 	<string>本次會話的啓動器、libkrun、virglrenderer 和 MoltenVK 消息及 perf/stall 行（最近約 2 MB；個人文件夾路徑縮寫爲 ~，移除你的用戶名和電腦名稱）。</string>
+	<key>This session: %llu found in the cache, %llu not, %llu removed to make room</key>
+	<string>本次工作階段：快取命中 %1$llu 次、未命中 %2$llu 次，為騰出空間移除 %3$llu 個</string>
 	<key>Toggle Full Screen (Ctrl+Cmd+F)</key>
 	<string>切換全螢幕（Ctrl+Cmd+F）</string>
+	<key>Trim free blocks inside SteamOS to reduce the sparse disk image's allocated size. Games and saves are not deleted. Capacity stays the same. This works only when the image is on APFS; clones and snapshots may retain space on the Mac. Currently %@ allocated. This can take several minutes.</key>
+	<string>在 SteamOS 內修剪空閒區塊，以縮減稀疏磁碟映像檔的已分配大小。遊戲與存檔不會被刪除，總容量維持不變。僅於映像檔位於 APFS 宗卷時有效；複製與快照可能仍在 Mac 上保留空間。目前已分配 %@。此過程可能需要數分鐘。</string>
+	<key>Try Again</key>
+	<string>再試一次</string>
+	<key>Turn on Share game statistics above to upload sessions and ratings</key>
+	<string>請先開啟上方的「共享遊戲統計」，才能上傳工作階段與評分</string>
 	<key>Undo</key>
 	<string>撤銷</string>
 	<key>Unknown game</key>
@@ -740,10 +1172,20 @@
 	<string>無法讀取服務器響應。</string>
 	<key>Update Available: %@…</key>
 	<string>有可用更新：%@…</string>
+	<key>Use Bundled</key>
+	<string>使用內建</string>
 	<key>Use Default</key>
 	<string>使用預設</string>
 	<key>Use Existing Disk…</key>
 	<string>使用已有磁碟…</string>
+	<key>Use NAME=value words (up to 256 characters). Names must start with VKD3D_, DXVK_, PROTON_, WINE_, MESA_, RADV_, VK_, DXMT_, MTL_ or STEAMAC_; values may contain letters, digits and _.,:;+- only.</key>
+	<string>請使用 NAME=value 格式的項目（最多 256 個字元）。名稱必須以 VKD3D_、DXVK_、PROTON_、WINE_、MESA_、RADV_、VK_、DXMT_、MTL_ 或 STEAMAC_ 開頭；值僅能包含英文字母、數字與 _.,:;+-。</string>
+	<key>Use an Existing Disk</key>
+	<string>使用現有磁碟</string>
+	<key>Use as a Steam library</key>
+	<string>用作 Steam 收藏庫</string>
+	<key>Use the Mac's keyboard layouts in Desktop Mode</key>
+	<string>在桌面模式中使用 Mac 的鍵盤配置</string>
 	<key>Use the Mac's time zone and clock format</key>
 	<string>使用 Mac 的時區和時鐘格式</string>
 	<key>User</key>
@@ -760,6 +1202,8 @@
 	<string>虛擬機進程被終止（SIGKILL — 記憶體壓力或強制結束）</string>
 	<key>Valve's ARM64 client for Steam Frame (a beta for a headset not yet released). Until an account is signed in with Remember me, the Steam Deck client shows the sign-in QR code.</key>
 	<string>Valve 爲 Steam Frame 提供的 ARM64 客戶端（尚未發佈的頭顯的測試版）。在登錄賬戶並勾選“記住我”之前，使用 Steam Deck 客戶端顯示登錄二維碼。</string>
+	<key>Valve's License</key>
+	<string>Valve 授權條款</string>
 	<key>Verifying Steam installation</key>
 	<string>正在驗證 Steam 安裝</string>
 	<key>Verifying the signed bundle…</key>
@@ -770,18 +1214,30 @@
 	<string>顯示</string>
 	<key>Virtual CPUs</key>
 	<string>虛擬 CPU</string>
+	<key>Virtual Machine</key>
+	<string>虛擬機器</string>
 	<key>Virtual controller</key>
 	<string>虛擬控制器</string>
 	<key>Volume</key>
 	<string>音量</string>
 	<key>Vulkan driver</key>
 	<string>Vulkan 驅動程式</string>
+	<key>Vulkan driver applies on the next start of this game (VM restart required).</key>
+	<string>Vulkan 驅動程式將於下次啟動此遊戲時生效（需要重新啟動虛擬機器）。</string>
 	<key>Vulkan on Metal 3 through MoltenVK with steamac's patches (macOS 15 or newer).</key>
 	<string>通過含 steamac 補丁的 MoltenVK 在 Metal 3 上實現 Vulkan（macOS 15 或更高版本）。</string>
+	<key>Wait until the disk shrink is finished.</key>
+	<string>請等待磁碟縮小完成。</string>
 	<key>Waiting for SteamOS to draw…</key>
 	<string>等待 SteamOS 繪製…</string>
 	<key>Waking up…</key>
 	<string>正在喚醒…</string>
+	<key>Welcome</key>
+	<string>歡迎</string>
+	<key>Welcome to FX Steam Launcher</key>
+	<string>歡迎使用 FX Steam Launcher</string>
+	<key>What Is Sent…</key>
+	<string>傳送內容…</string>
 	<key>What happened?</key>
 	<string>發生了什麼？</string>
 	<key>What is sent</key>
@@ -794,10 +1250,16 @@
 	<string>當 DualSense 在 SteamOS 中顯示爲 DualSense 時，SteamOS 會直接獲得控制器本身：觸摸板、運動傳感器、光條、靜音按鈕及其指示燈、振動和自適應扳機，與 Steam Deck 上一樣。下方的按鍵互換和死區設定對它無效。</string>
 	<key>When closing the window</key>
 	<string>關閉視窗時</string>
+	<key>Where FX Steam Launcher looked for a disk</key>
+	<string>FX Steam Launcher 搜尋磁碟的位置</string>
 	<key>While a game has focus, a click captures the pointer (relative motion for mouse-look).</key>
 	<string>遊戲獲得焦點時，點按即可捕獲指針（通過相對移動控制視角）。</string>
 	<key>Window</key>
 	<string>視窗</string>
+	<key>With KosmicKrisp, a draw whose shader is still compiling is left out of that frame instead of SteamOS waiting for it: no freezes, but an object or effect can be missing for a moment. Off: every draw waits, and a game's first run freezes while it compiles.</key>
+	<string>使用 KosmicKrisp 時，著色器仍在編譯的繪製呼叫將於該影格略過，SteamOS 不會停下來等待：畫面不會凍結，但物件或特效可能短暫缺漏。關閉時：每次繪製皆會等待，遊戲首次執行在編譯期間會暫時卡住。</string>
+	<key>Writing</key>
+	<string>寫入中</string>
 	<key>Writing rootfs-A and rootfs-B…</key>
 	<string>正在寫入 rootfs-A 和 rootfs-B…</string>
 	<key>Writing the first-boot payload…</key>
@@ -806,6 +1268,12 @@
 	<string>Xbox 360 控制器</string>
 	<key>You're up to date</key>
 	<string>已是最新版本</string>
+	<key>Your Mac is low on memory</key>
+	<string>你的 Mac 記憶體不足</string>
+	<key>Your rating of a game, if you set one in Settings &gt; Games.</key>
+	<string>你對遊戲的評分（若你已在「設定 &gt; 遊戲」中設定）。</string>
+	<key>an earlier Shrink Disk is unfinished; start SteamOS to finish it first</key>
+	<string>先前的「縮小磁碟」尚未完成；請先啟動 SteamOS 完成該流程</string>
 	<key>another SteamOS disk is being created with the download cache %@: wait for it to finish or cancel it</key>
 	<string>另一個 SteamOS 磁碟正在使用下載緩存 %@ 創建：請等待創建完成或取消該操作</string>
 	<key>applies now</key>
@@ -824,14 +1292,18 @@
 	<string>已爲 %@ 開啟自動捕獲</string>
 	<key>black picture %lld s</key>
 	<string>黑屏 %lld 秒</string>
+	<key>cannot be loaded</key>
+	<string>無法載入</string>
+	<key>cannot read %@</key>
+	<string>無法讀取 %@</string>
 	<key>click to capture the mouse</key>
 	<string>點按以捕獲滑鼠</string>
 	<key>click to capture the mouse (Ctrl+Option releases)</key>
 	<string>點按以捕獲滑鼠（Ctrl+Option 釋放）</string>
 	<key>display off %lld s</key>
 	<string>顯示已關閉 %lld 秒</string>
-	<key>drives the virtual pad</key>
-	<string>驅動程式虛擬控制器</string>
+	<key>downloading SteamOS failed (%@): check the internet connection and try again; the download resumes where it stopped</key>
+	<string>下載 SteamOS 失敗（%@）：請檢查網路連線後再試一次；下載將從中斷處續傳</string>
 	<key>enter a whole number of GiB</key>
 	<string>請輸入以 GiB 爲單位的整數</string>
 	<key>game %@</key>
@@ -842,6 +1314,10 @@
 	<string>客戶機已 %lld 秒無響應</string>
 	<key>home size must be 8..4096 GiB</key>
 	<string>home 分區容量必須爲 8 至 4096 GiB</string>
+	<key>home uses about %@ GiB; free space inside SteamOS or pick a larger size</key>
+	<string>home 已使用約 %@ GiB；請釋放 SteamOS 內部空間或選擇更大的容量</string>
+	<key>last played %@</key>
+	<string>上次遊玩 %@</string>
 	<key>memory unknown</key>
 	<string>記憶體未知</string>
 	<key>mm</key>
@@ -852,18 +1328,20 @@
 	<string>已靜音</string>
 	<key>needs macOS 26 or newer (Metal 4)</key>
 	<string>需要 macOS 26 或更高版本（Metal 4）</string>
+	<key>no answer from SteamOS within %lld s</key>
+	<string>%lld 秒內未收到 SteamOS 的回應</string>
 	<key>no disk image</key>
 	<string>無磁碟映像</string>
 	<key>no frame %lld s</key>
 	<string>已 %lld 秒無畫面</string>
 	<key>no permission to create %@: choose a folder you can write to</key>
 	<string>無權創建 %@：請選擇可寫入的文件夾</string>
-	<key>no permission to write in %@: choose a folder you can write to, or allow writing in Finder → Get Info → Sharing &amp; Permissions</key>
-	<string>無權在 %@ 中寫入：請選擇可寫入的文件夾，或在“訪達 → 顯示簡介 → 共享與權限”中允許寫入</string>
 	<key>none</key>
 	<string>無</string>
 	<key>not a SteamOS disk</key>
 	<string>不是 SteamOS 磁碟</string>
+	<key>not a wmtr executor library</key>
+	<string>不是 wmtr 執行器函式庫</string>
 	<key>not enough free space for the download cache: %@ GB needed in %@, %@ GB free</key>
 	<string>下載緩存空間不足：%2$@ 中需要 %1$@ GB，可用空間爲 %3$@ GB</string>
 	<key>not enough free space on exFAT: %@ GB needed on %@, %@ GB free. exFAT stores the full disk size (no sparse files); choose a smaller home size or an APFS volume</key>
@@ -892,10 +1370,16 @@
 	<string>SteamOS 磁碟 %@ 正被另一個 FX Steam Launcher（或 steamac-vm）使用。請先結束它：兩個虛擬機同時寫入同一磁碟會損壞其文件系統。</string>
 	<key>the disk selected for growth is no longer the next boot's writable disk</key>
 	<string>所選的待擴展磁碟已不再是下次啓動時使用的可寫入磁碟</string>
+	<key>the disk selected for shrink is no longer the next boot's writable disk</key>
+	<string>選定用於縮小的磁碟已不再是下次開機的可寫入磁碟</string>
 	<key>the new home size must be larger than its current %@ GiB (disks cannot be shrunk)</key>
 	<string>新的 home 分區容量必須大於當前的 %@ GiB（磁碟無法縮小）</string>
+	<key>the new home size must be smaller than its current %@ GiB (use Grow Disk to enlarge)</key>
+	<string>新的 home 大小必須小於目前的 %@ GiB（若要擴大請使用「擴充磁碟」）</string>
 	<key>the selected SteamOS disk has changed; choose its size again</key>
 	<string>所選 SteamOS 磁碟已更改；請重新選擇其容量</string>
+	<key>the volume ran out of space while downloading SteamOS (%@): free some space and try again; the download resumes where it stopped</key>
+	<string>下載 SteamOS 時宗卷空間不足（%@）：請釋放空間後再試一次；下載將從中斷處續傳</string>
 	<key>this image already has room for that home size; start SteamOS to finish growing it</key>
 	<string>此映像已能容納該 home 分區容量；請啓動 SteamOS 以完成擴充容量</string>
 	<key>validating %@%% · %@ of %@ GB · %@ MB/s</key>
