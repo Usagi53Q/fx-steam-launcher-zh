@@ -146,11 +146,32 @@ if [[ "$IS_NATIVE_1_9" == "true" ]]; then
     echo -e "检测到应用为 ${CYAN}1.9+ 原生多语言版本${RESET}，正在应用原生本地化..."
 
     if [[ "$SELECTED_LANG" == "zh-Hans" ]]; then
-        # 简体中文：直接绑定应用首选语言，100% 原生认证
+        # 简体中文：仅设置应用首选语言偏好，不修改 App 包内任何文件，100% 保留官方签名与公证
         defaults write "${BUNDLE_ID}" AppleLanguages "(\"zh-Hans\")"
-        echo -e "${GREEN}✔ 已将应用默认语言设置为：简体中文${RESET}"
+        echo -e "${GREEN}✔ 已将应用默认语言设置为：简体中文（未修改官方应用签名）${RESET}"
     else
-        # 繁體中文：部署 zh-Hant.lproj 资源包并绑定应用语言
+        # 繁體中文：首次注入前将官方原版二进制、签名与公证票据备份至应用包外部目录，避免干扰 Bundle 签名结构
+        SIG_BACKUP_DIR="${HOME}/Library/Application Support/fx-steam-launcher-zh/backup"
+        APP_VER="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "${APP_PATH}/Contents/Info.plist" 2>/dev/null || echo "unknown")"
+        if [[ ! -d "$SIG_BACKUP_DIR" ]]; then
+            echo -e "正在备份官方原版签名与公证票据..."
+            mkdir -p "$SIG_BACKUP_DIR"
+            cp -p "$TARGET_BIN" "${SIG_BACKUP_DIR}/steamac-vm"
+            if [[ -d "${APP_PATH}/Contents/_CodeSignature" ]]; then
+                cp -Rp "${APP_PATH}/Contents/_CodeSignature" "${SIG_BACKUP_DIR}/_CodeSignature"
+            fi
+            if [[ -f "${APP_PATH}/Contents/CodeResources" ]]; then
+                cp -p "${APP_PATH}/Contents/CodeResources" "${SIG_BACKUP_DIR}/CodeResources"
+            fi
+            printf '%s\n' "$APP_VER" > "${SIG_BACKUP_DIR}/version"
+        fi
+
+        # 移除旧的 stapled 公证票据（Contents/CodeResources），避免本地重签后与原票据冲突触发 Gatekeeper 报损坏
+        if [[ -f "${APP_PATH}/Contents/CodeResources" ]]; then
+            rm -f "${APP_PATH}/Contents/CodeResources"
+        fi
+
+        # 部署 zh-Hant.lproj 资源包并绑定应用语言
         TARGET_HANT_DIR="${RESOURCES_DIR}/zh-Hant.lproj"
         mkdir -p "$TARGET_HANT_DIR"
 
@@ -163,12 +184,14 @@ if [[ "$IS_NATIVE_1_9" == "true" ]]; then
             curl -fsSL "${REMOTE_RAW_URL}/resources/zh-Hant.lproj/InfoPlist.strings" -o "${TARGET_HANT_DIR}/InfoPlist.strings"
         fi
 
+        # 清除隔离属性并保留原版全部权限（Hypervisor / 音频 / 库加载）进行本地重签名
+        xattr -cr "$APP_PATH" 2>/dev/null || true
+        echo -e "正在保留原版權限進行本地重簽名..."
+        codesign --force --sign - --preserve-metadata=entitlements "$APP_PATH"
+
         defaults write "${BUNDLE_ID}" AppleLanguages "(\"zh-Hant\")"
         echo -e "${GREEN}✔ 繁體中文本地化資源包部署成功，已設置為應用預設語言${RESET}"
     fi
-
-    # 清除 Gatekeeper 隔离标记
-    xattr -cr "$APP_PATH" 2>/dev/null || true
 
 else
     # 针对 1.8 及更旧版本：使用二进制补丁替换

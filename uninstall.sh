@@ -54,9 +54,26 @@ if [[ -f "$BACKUP_BIN" ]]; then
     codesign --force --sign - "$TARGET_BIN" >/dev/null 2>&1 || true
 fi
 
-# 5. 若添加过第三方繁体资源包，安全清理
+# 5. 若添加过第三方繁体资源包，安全清理并无损恢复官方原版签名与公证票据
 if [[ -d "${RESOURCES_DIR}/zh-Hant.lproj" ]]; then
     rm -rf "${RESOURCES_DIR}/zh-Hant.lproj"
+fi
+
+SIG_BACKUP_DIR="${HOME}/Library/Application Support/fx-steam-launcher-zh/backup"
+if [[ -d "$SIG_BACKUP_DIR" ]]; then
+    echo -e "${BLUE}▶ 正在无损恢复官方原版签名与公证票据...${RESET}"
+    if [[ -f "${SIG_BACKUP_DIR}/steamac-vm" ]]; then
+        cp -pf "${SIG_BACKUP_DIR}/steamac-vm" "$TARGET_BIN"
+        chmod +x "$TARGET_BIN"
+    fi
+    if [[ -d "${SIG_BACKUP_DIR}/_CodeSignature" ]]; then
+        rm -rf "${APP_PATH}/Contents/_CodeSignature"
+        cp -Rp "${SIG_BACKUP_DIR}/_CodeSignature" "${APP_PATH}/Contents/_CodeSignature"
+    fi
+    if [[ -f "${SIG_BACKUP_DIR}/CodeResources" ]]; then
+        cp -pf "${SIG_BACKUP_DIR}/CodeResources" "${APP_PATH}/Contents/CodeResources"
+    fi
+    rm -rf "$SIG_BACKUP_DIR"
 fi
 
 echo -e "\n${GREEN}${BOLD}✔ 官方原版状态已成功恢复！${RESET}"
